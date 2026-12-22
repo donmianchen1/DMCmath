@@ -74,7 +74,7 @@
 		]{background.jpg}% 你的图片路径
 	}%
 }
-\title{多元函数积分学\\ Fourier Analysis}
+\title{常微分方程\\ ODE}
 \author{Donmianchen\\哈尔滨工业大学\\数学学院\\2026}
 
 
@@ -127,11 +127,13 @@
 \makeatother
 
 \theoremstyle{cth}
+
 \newtheorem{definition}{Definition}[section]
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}{Corollary}[section]
 \newtheorem{proposition}{Proposition}[section]
+\newtheorem{example}{Example}[section]
 \newtheorem{remark}{Remark}[section]
 \newtheorem{reremark}{Re:Remark}[section]
 \newtheorem*{ap}{Another proof}
@@ -146,7 +148,7 @@
 {}{}{\itshape}{}{\bfseries\heiti}{．}{1em}{}
 
 \theoremstyle{cnthm}
-\newtheorem{example}{Example}[section]
+
 
 
 
@@ -212,17 +214,30 @@
 	
 	\maketitle
 	\chapter*{使用须知}
-	本文为我学习常微分方程时的笔记。特点为例子众多，也许可以帮助你理解一些性质。
+	本笔记为我学习方健老师教授的本科生课程《常微分方程》时的笔记。整篇文档为人工编写而成，我在编写过程中收获良多。某些复杂的定理证明会概括一些思路，某些在参考书上简洁的例题会展开说明。
 	
-	以下是参这篇文档的参考书目：
+	本笔记的内容顺序采用所谓“自然学习顺序”，即保证某一知识$x$的所有前提$Y$在$x$的叙述之前。且假设读者有基本的数学分析以及（高等）线性代数基础。
+	
+	本笔记包括常微分方程入门，线性微分方程组理论，微分方程定性理论，微分方程几何理论等内容，未来计划添加微分方程分支理论，偏微分方程，微分方程数值解法，数值算法编写与优化等内容。
+	
+	\vspace{\baselineskip}
+	特别鸣谢：感谢RadiantAbyss所编写的离散数学及组合数学的笔记，这对我有很大的启发。另外，这篇笔记的tex文档雏形也是从离散数学笔记而来。
+	
+	\vspace{\baselineskip}
+	\vspace{\baselineskip}
+	以下是这篇文档的编写参考：
 	\begin{enumerate}
-		\item 1
+		\item 课堂板书 -方健
+		\item 常微分方程（第三版）-东北师范大学微分方程教研室
+		\item 常微分方程-柳斌
+		\item 常微分方程几何理论与分支问题 -张锦炎、冯贝叶
+		\item 微分方程定性理论 -张芷芬、丁同仁、黄文灶、董镇喜
 	\end{enumerate}
 	
 	
 	我的 QQ 号：3862617862，邮箱是3862617862@qq.com.发现问题麻烦联系我下，我会找到哈尔滨工业大学薪火笔记社进行笔记的更新迭代。
 	
-	如有不足烦请谅解，希望这本复习笔记能够帮到大家！
+	编写过程中，我的大部分时间都在抄证明以及理解证明思路，所以笔记只呈现了对编写参考的低级抽象和概括。如有不足烦请谅解，也请读者捉虫。希望这本复习笔记能够帮到大家！
 	%		\begin{figure}[h]  % 位置参数控制图片优先放置的位置
 		%		\centering  % 图片居中对齐
 		%		\includegraphics[width=0.4\textwidth, keepaspectratio]{thank.jpg}  % 插入图片
@@ -232,7 +247,7 @@
 	
 	\hfill Donmianchen
 	
-	\hfill 2026 年 10 月 19 日
+	\hfill 2026 年 12 月 12 日
 	
 
 
@@ -333,19 +348,2358 @@
 			
 		\end{example}
 		
+		\begin{definition}[欧拉折线]
+			
+			在线素场内使用直线近似逼近积分曲线所得出的直线称欧拉折线。
+			
+		\end{definition}
+		
+		\begin{definition}[等角轨线]
+			与给定曲线族的每条曲线都交成定角$\phi$的曲线叫做该曲线族的等角轨线，轨线和曲线在交点$(x.y)$的切线对于$Ox$轴的倾角$\beta$和$\alpha$具有关系$\beta =\alpha \pm \phi$。设
+			$y'=f(x,y)$是给定曲线族的微分方程，而$y'=f_1(x,y)$是等角轨线族的方程。那么$tan\alpha =f(x,y),tan\beta =f_1(x,y)$.因此可解出微分方程。
+			
+		\end{definition}
+		
+		\begin{example}[建立给定曲线族的等角轨线]
+			给定曲线族$y=kx$，交角$\phi =60^\circ$，设等角轨线为$f$
+			
+			求导得$y'=k$，这是$k$的表示，代入回原方程得$\displaystyle y'=\frac{y}{x}$。
+			
+			由三角函数公式得$y'=\frac{f'\pm \sqrt{3} }{1\mp \sqrt{3}f'}$，代入上式,把所有$f'$换为$y'$即得答案：
+			
+			$(x\mp y\sqrt{3})y'=y\pm x\sqrt{3}$
+		\end{example}
+		
 	
 	\chapter{初等积分法}
+	
+		本章的主要内容为“如何判断方程是恰当的？”，“若恰当，如何找到$\Phi (x,y)$？”，“若不恰当，能否化作恰当方程？”
+	
+	\section{恰当方程/全微分方程}
+		
+		\begin{definition}[一阶微分方程的对称形式]
+			
+			称形如$P(x,y)dx+Q(x,y)dy=0$的式子为一阶微分方程的对称形式。
+			
+		\end{definition}
+		
+		\begin{remark}
+			
+			这个形式的方程对研究很有用处，它可以化为$\displaystyle\frac{dy}{dx}=...\text{的形式，也可以化为}\frac{dx}{dy}=...$的形式。
+			
+		\end{remark}
+		
+		\begin{definition}[恰当方程]\label{definition:全微分方程}
+			
+			若存在一个连续可微函数$\Phi (x,y)$使得$\displaystyle d\Phi(x,y)=P(x,y)dx+Q(x,y)dy$，则称其为恰当方程或全微分方程。
+			
+		\end{definition}
+		
+		\begin{example}[当恰当方程也具有一阶方程的对称形式时]
+			
+			根据\nameref{definition:一阶微分方程的对称形式}和\nameref{definition:恰当方程}，有$\displaystyle P(x,y)dx+Q(x,y)dy=0,\quad d\Phi(x,y)=P(x,y)dx+Q(x,y)dy$
+			
+			于是$d\Phi(x,y)=0$,从而$\Phi (x,y)=c$。这是方程的通积分。
+			
+			于是求通积分即找到这样的满足方程的$\Phi (x,y)$
+			
+			考虑$xdx+ydy=0$
+			
+			由于$\displaystyle d(\frac{1}{2}(x^2+y^2))=xdx+ydy$,所以通积分为$x^2+y^2=c$，其中$c$非负。
+			
+		\end{example}
+		
+		\begin{thmpf}[$P(x,y)dx+Q(x,y)dy=0$为恰当方程的条件]
+			
+			设函数$P(x,y)$和$Q(x,y)$在单连通区域$D\subset \mathbb{R}$上连续，且具有连续的一阶偏导数
+			$\displaystyle \frac{\partial P}{\partial y}$和$\displaystyle \frac{\partial Q}{\partial x}$
+			，则方程$P(x,y)dx+Q(x,y)dy=0$是恰当的充要条件为
+			$\displaystyle \frac{\partial P}{\partial y}=\displaystyle \frac{\partial Q}{\partial x}$
+			在$D$内成立。
+			
+			而当上式成立时，对$(x_0,y_0),(x,y)\in D$，方程的通积分为$\displaystyle \int_{\gamma}P(x,y)dx+Q(x,y)dy=c$
+			，其中$\gamma$是任意连接$(x_0,y_0)$与$(x,y)$并在$D$内的由有限多条光滑曲线组成的曲线，$c$为任意常数。
+			
+			\pfp
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				\item 
+				
+				假设方程恰当，则由\nameref{definition:恰当方程}，存在可微函数$\Phi (x,y)$使得
+				
+				$d\Phi (x,y)=P(x,y)dx+Q(x,y)dy$
+				，因此$\displaystyle P(x,y)=\frac{\partial \Phi}{\partial x},\quad Q(x,y)=\frac{\partial \Phi}{\partial y}$
+				
+				又由$P(x,y),Q(x,y)$的可微性，$\displaystyle \frac{\partial P}{\partial y}=\frac{\partial ^2 \Phi}{\partial x\partial y},\quad \frac{\partial Q}{\partial x}=\frac{\partial ^2 \Phi}{\partial y\partial x}$
+				
+				由$\displaystyle \frac{\partial P}{\partial y}$和$\displaystyle \frac{\partial Q}{\partial x}$是连续的，因此$\displaystyle\frac{\partial ^2 \Phi}{\partial x\partial y}=\frac{\partial ^2 \Phi}{\partial y\partial x}$。即$\displaystyle \frac{\partial P}{\partial y}=\displaystyle \frac{\partial Q}{\partial x}$
+				
+				
+				\item 
+				
+				反之，设$\displaystyle \frac{\partial P}{\partial y}=\displaystyle \frac{\partial Q}{\partial x}$成立，
+				由曲线积分的Green公式可知，对$D$内连接$(x_0,y_0)$和$(x,y)$的逐段光滑的曲线$\gamma$，
+				$\displaystyle \Phi (x,y)=\int_{\gamma}P(x,y)dx+Q(x,y)dy$不依赖$\gamma$的选择，且
+				$d\Phi (x,y)=P(x,y)dx+Q(x,y)dy$，即方程恰当。
+				
+			\end{itemize}
+			
+		\end{thmpf}
+		
+		\begin{example}[路径积分求恰当方程]
+			
+			求$\displaystyle 2xydx+x^2dy=0$的通积分
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				\item 
+					验证方程是恰当方程：$\displaystyle \frac{\partial P}{\partial y}=2x=\displaystyle \frac{\partial Q}{\partial x}$在$\mathbb{R}^2$上处处成立
+				
+				\item 
+					求$\Phi$：取$(x_0,y_0)=(0,0)$，选取$\gamma$为先横后竖的直线，则
+				
+					$\displaystyle\Phi (x,y)=(\int_{(0,0)}^{(x,0)}+\int_{(x,0)}^{(x,y)})P(x,y)dx+Q(x,y)dy=\int_{0}^{x}P(t,0)dt+\int_{0}^{y}Q(x,s)ds=$
+			
+					$\displaystyle\int_{0}^{x}0dt+\int_{0}^{y}x^2ds=x^2y$
+					
+				\item 于是通积分为$x^2y=c$
+			
+			\end{itemize}
+			
+		\end{example}
+		
+		\begin{algorithm}[恰当方程的另一种求解方法]
+			
+			找$\Phi (x,y)$从而得到通积分：
+			
+			由条件$d\Phi(x,y)=P(x,y)dx+Q(x,y)dy$知$\displaystyle\frac{\partial \Phi}{\partial x}=P(x,y)$
+			
+			于是$\displaystyle\Phi (x,y)=\int_{x_0}^{x}P(t,y)dt+\phi(y)$，其中$\phi (y)$待定。
+			
+			又由$\displaystyle\frac{\partial \Phi}{\partial y}=Q(x,y)$，上式带入此式得$\displaystyle(\frac{\partial}{\partial y}\int_{x_0}^{x}P(t,y)dt)+\phi'(y)=Q(x,y)$
+			
+			又由$\displaystyle \frac{\partial P}{\partial y}=\displaystyle \frac{\partial Q}{\partial x}$
+			，此式带入上式得$\displaystyle\int_{x_0}^{x}\frac{\partial Q}{\partial t}(t,y)dt+\phi'(y)=Q(x,y)$
+			
+			$\displaystyle \int_{x_0}^{x}\frac{\partial Q}{\partial t}(t,y)dt=Q(x,y)-Q(x_0,y)$
+			，于是$\phi'(y)=Q(x_0,y)$
+			
+			因此，可以选择$\displaystyle\phi (y)=\int_{y_0}^{y}Q(x_0,s)ds$，于是$\Phi (x,y)=\int_{x_0}^{x}P(t,y)dt+\int_{y_0}^{y}Q(x_0,s)ds$
+			
+		\end{algorithm}
+		
+		\begin{example}[算法实例]
+			
+			求解微分方程$(ye^x+2e^x+y^2)dx+(e^x+2xy)dy=0$
+			
+			这里$P(x,y)=ye^x+2e^x+y^2,\quad Q(x,y)=e^x+2xy$。
+			由$\displaystyle \frac{\partial P}{\partial y}=e^x+2y=\frac{\partial Q}{\partial x}$知方程恰当。
+			于是存在可微函数$\Phi$使$\displaystyle d\Phi(x,y)=(ye^x+2e^x+y^2)dx+(e^x+2xy)dy$
+			
+			于是$\displaystyle\frac{\partial \Phi}{\partial x}=P(x,y)=ye^x+2e^x+y^2$
+			,于是$\Phi(x,y)=ye^x+2e^x+xy^2+\phi(y)$
+			
+			再利用$\displaystyle\frac{\partial \Phi}{\partial y}=Q(x,y)=e^x+2xy$得$\phi'(y)=0$
+			
+			取$\phi'(y)\equiv 0$，于是$\Phi(x,y)=ye^x+2e^x+xy^2$，则通积分为$\Phi(x,y)=ye^x+2e^x+xy^2=c$
+			
+			
+		\end{example}
+		
+		\begin{remark}[恰当与Poincaré引理]
+			
+			称一阶微分形式$\omega ^1=P(x,y)dx+Q(x,y)dy$是闭的，若$d\omega ^1=0$。称其恰当，若$\exists \Phi (x,y)s.t.\omega ^1=d\Phi (x,y)$
+			
+			由Poincaré引理，$\mathbb{R}$上的一阶微分形式恰当当且仅当它闭。
+			
+			另一个说法；$\displaystyle d\omega ^1=(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y})dx\wedge dy$
+			
+			Poincaré引理有条件，与函数$P(x,y),Q(x,y)$的定义域的拓扑有关。
+			
+			这里学完曲面积分再回来增进理解
+			
+		\end{remark}
+		
+		
 	\section{变量分离方程}
+		
+		本节使用变量分离将方程化为恰当方程。
+		
+		\begin{definition}[变量分离方程]
+			
+			若方程$P(x,y)dx+Q(x,y)dy=0$中的函数$P(x,y).Q(x,y)$均可写成$x$的函数和$y$的函数的乘积，即
+			$P(x,y)=P_1(x)P_2(y),Q(x,y)=Q_1(x)Q_2(y)$
+			则称其为变量分离方程。
+			
+		\end{definition}
+		
+		\begin{algorithm}[变量分离方程化恰当方程]
+			
+			变量分离方程一般不是恰当方程：$\displaystyle \frac{\partial}{\partial y}(P_1(x)P_2(y))\neq \frac{\partial}{\partial x}(Q_1(x)Q_2(y))$
+			
+			但当$P_2(y)\equiv Q_1(x)\equiv 1$时，$\displaystyle \frac{\partial}{\partial y}(P_1(x))= \frac{\partial}{\partial x}(Q_2(y))=0$
+			，此时方程的通积分为$\displaystyle\int_{x_0}^{x}P_1(t)dt+\int_{y_0}^{y}Q_2(s)ds=c$
+			
+			对一般的变量分离方程，只需将方程两端乘以$\displaystyle \frac{1}{P_2(y)Q_1(x)}$，就有
+			$\displaystyle \frac{P_1(x)}{Q_1(x)}dx+\frac{Q_2(y)}{P_2(y)}dy=0$，这就是上述形式，于是
+			其通积分为$\displaystyle\int_{x_0}^{x}\frac{P_1(t)}{Q_1(t)}dt+\int_{y_0}^{y}\frac{Q_2(s)}{P_2(s)}ds=c$
+			
+			而当$P_2(y)Q_1(x)\neq 0$，方程$\displaystyle \frac{P_1(x)}{Q_1(x)}dx+\frac{Q_2(y)}{P_2(y)}dy=0$和$P_1(x)P_2(y)dx+Q_1(x)Q_2(y)=0$同解，所以上述通积分也是原方程的通积分
+			
+			当$\exists b \quad s.t.\quad P_2(b)=0$或$\exists a \quad s.t.\quad Q_1(a)=0$时，原方程还有特解$y\equiv b, \forall b\quad s.t. \quad P_2(b)=0$或$x\equiv a, \forall a \quad s.t.\quad Q_1(a)=0$
+		\end{algorithm}
+		
+		\begin{thmpf}[变量分离方程的解]
+			
+			方程$P_1(x)P_2(y)dx+Q_1(x)Q_2(y)=0$的所有解为$\displaystyle\int_{x_0}^{x}\frac{P_1(t)}{Q_1(t)}dt+\int_{y_0}^{y}\frac{Q_2(s)}{P_2(s)}ds=c$和$y\equiv b, \forall b\quad s.t. \quad P_2(b)=0$或$x\equiv a, \forall a \quad s.t.\quad Q_1(a)=0$
+			
+			\pfp
+			
+			见\nameref{algorithm:变量分离方程化恰当方程}。
+			
+		\end{thmpf}
+		
+		\begin{example}[通解不覆盖平面]
+			
+			求解微分方程$y'=(y-1)(y-2)$
+			
+			显然$y\equiv 1,\quad y\equiv 2$均为方程的解，假设$y\neq 1,2$，则
+			$\displaystyle \frac{dy}{(y-1)(y-2)}=dx$，积分得$\displaystyle y=\frac{2-ce^x}{1-ce^x},\enspace \forall c$
+			
+			其中没有满足$y(x_0)=1$的通解。
+			
+		\end{example}
+		
+		\begin{example}[通解和特解可以相交]
+			
+			求解微分方程$\displaystyle y'=y^{\frac{1}{3}}$
+			
+			当$y\neq 0$，可化恰当方程$\displaystyle dx-y^{-\frac{1}{3}}dy=0$,积分得$\displaystyle x+c-\frac{3}{2}y^{\frac{2}{3}}=0,\enspace \forall c$
+			于是通解为$\displaystyle y=\pm[\frac{2}{3}(x+c)]^{frac{3}{2}},\enspace x\geq -c$
+			
+			另有特解$y\equiv 0$。
+			
+			其中$x$轴上的点既落在通解上又落在特解上。
+			
+		\end{example}
+		
 	\section{齐次方程}
+	
+		\begin{definition}[齐次函数与齐次方程]
+			
+			称函数$f(x,y)$是$n$次齐次函数，若$f(tx,ty)=t^nf(x,y)$
+			
+			称方程$M(x,y)dx+N(x,y)dy=0$为$n$次齐次方程，其中$M(x,y),N(x,y)$均为$n$次齐次函数。
+			
+		\end{definition}
+		
+		\begin{algorithm}[齐次方程变为变量分离方程]
+			
+			一般来说，齐次方程既不是恰当方程，也不是变量分离方程。
+			
+			作变换$y=ux$，得$M(x,ux)dx+N(x,ux)(xdu+udx)=0$，再利用$n$次齐次函数的定义，得到
+			$x^n(M(1,u)+uN(1,u))dx+x^{n+1}N(1,u)du=0$,这是一个变量分离方程。
+			
+			当$x^{n+1}(M(1,u)+uN(1,u))\neq 0$，方程两端乘$\displaystyle \frac{1}{x^{n+1}(M(1,u)+uN(1,u))}$
+			
+			得到
+			$\displaystyle \frac{1}{x}dx+\frac{N(1,u)}{M(1,u)+uN(1,u)}du=0$
+			
+			  这是恰当方程。于是就可以写出其通积分以及特解了。
+			
+		\end{algorithm}
+		
+		\begin{example}[解齐次方程]
+			
+			求解微分方程$2x^3y'=(2x^2-y^2)y,\enspace x>0$
+			
+			令$y=ux$，则$\displaystyle 2x^3(x\frac{du}{dx}+u)=x^3(2-u^2)u$，于是
+			$\displaystyle 2x\frac{du}{dx}=-u^3$。
+			
+			这是变量分离方程，解这个方程得到$u^{-2}=ln(x)+c$和$u\equiv 0$
+			
+			代入$y=ux$得原方程的解为$(lnx+c)y^2=x^2$
+			
+		\end{example}
+		
+	
 	\section{一阶线性微分方程}
-	\section{全微分方程及积分因子}
+	
+		本节给出一阶线性微分方程的解的表达式，结构，大范围存在性，初值问题解的唯一性。
+		
+		\begin{definition}[一阶线性微分方程]
+			
+			形如$\displaystyle \frac{dy}{dx}+p(x)y=q(x)$的微分方程称一阶微分方程。其中$p(x),\enspace q(x)$为区间$(a,b)$上的连续函数。
+			
+		\end{definition}
+		
+		\begin{definition}[一阶齐次线性微分方程]
+			若上述方程的$q(x)\equiv 0$，即如$\displaystyle \frac{dy}{dx}+p(x)y=0$，称此方程为上述方程对应的齐次方程。
+			
+			称此类方程为一阶齐次线性微分方程。相应地，若$q(x)\neq 0$，称其为一阶非齐次线性微分方程。注意这里的齐次的含义和上一节不同。
+		\end{definition}
+		
+		\begin{algorithm}[一阶齐次线性微分方程的解法]
+			整理$\displaystyle \frac{dy}{dx}+p(x)y=0$为$p(x)ydx+dy=0$，这是变量分离方程。
+			
+			根据\nameref{algorithm:变量分离方程化恰当方程}，两侧同时乘$\displaystyle \frac{1}{y}$然后积分即得
+			$\displaystyle ln|y|+\int_{x_0}^{x}p(t)dt=c,\enspace \forall c$，整理得$\displaystyle y=\pm e^c e^{-\int_{x_0}^{x}p(t)dt}$
+			，即$\displaystyle y=c_1e^{-\int_{x_0}^{x}p(t)dt},\enspace c_1\neq 0$。又由此情况不含特解$y\equiv 0$，而正好当$c_1=0$时即为特解，于是方程的所有解为
+			$\displaystyle y=c_1e^{-\int_{x_0}^{x}p(t)dt},\enspace\forall c_1 $
+		\end{algorithm}
+		d
+		\begin{algorithm}[一阶线性微分方程的解法]
+			整理$\displaystyle \frac{dy}{dx}+p(x)y=q(x)$为$(p(x)y-q(x))dx+dy=0 $
+			
+			考虑如何化为恰当方程。我们希望两侧同时乘某些函数来达到偏导相等的效果。设这个乘的函数为$\mu (x)$。于是
+			$P(x,y)=\mu (py-q),\enspace Q(x,y)=\mu $于是我们希望$\displaystyle \frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$
+			，它是$\mu p=\mu'$，可以得到$\mu =e^{\int p}$
+			
+			于是方程两侧同时乘以$\displaystyle e^{\int_{x_0}^{x}p(t)dt}$，可以得到$\displaystyle d\left(e^{\int_{x_0}^{x}p(t)dt}y \right)=e^{\int_{x_0}^{x}p(t)dt}q(x)dx$
+			这是恰当方程，因此解为$\displaystyle y=e^{-\int_{x_0}^{x}p(t)dt}\left(c+\int_{x_0}^{x}e^{\int_{x_0}^{s}p(t)dt}q(s)ds \right),\enspace \forall c$
+		\end{algorithm}
+		
+		\begin{remark}
+			上述算法求解时遇到$\displaystyle e^{\int_{x_0}^{x}p(t)dt}$，用它乘方程即可化为恰当方程，这个函数称为积分因子。本章后续会系统介绍积分因子理论。
+		\end{remark}
+		
+		\begin{thmpf}[一阶线性微分方程解的性质]
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 
+				方程$\displaystyle \frac{dy}{dx}+p(x)y=0$的解或恒为$0$，或恒不为$0$
+				
+				\item 
+				方程$\displaystyle \frac{dy}{dx}+p(x)y=0$的任意两个解之和还是它的解，任意一个解乘以常数之后还是它的解。
+				
+				\item 
+				方程如$\displaystyle \frac{dy}{dx}+p(x)y=q(x)$的解是整体存在的，即解的存在区间和$p(x),\enspace q(x)$ 的定义域相同。
+				
+				\item 
+				方程$\displaystyle \frac{dy}{dx}+p(x)y=q(x)$的一个特解与它对应的齐次方程$\displaystyle \frac{dy}{dx}+p(x)y=0$的通解之和构成此方程的通解
+				
+				\item 
+				方程$\displaystyle \frac{dy}{dx}+p(x)y=q(x)$的初值问题的解是存在且唯一的。
+				
+			\end{itemize}
+			
+			\pfp
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 
+				由\nameref{algorithm:一阶齐次线性微分方程的解法}，方程解的形式为$\displaystyle y=c_1e^{-\int_{x_0}^{x}p(t)dt}$，对于$\forall c_1\neq 0$，$y\neq 0,\forall x$
+				
+				\item 
+				设方程的两个解为$\displaystyle y=c_1e^{-\int_{x_0}^{x}p(t)dt}$，$\displaystyle y=c_2e^{-\int_{x_0}^{x}p(t)dt}$，相加为$\displaystyle y=(c_1+c_2)e^{-\int_{x_0}^{x}p(t)dt}$，仍为方程的解。任意解乘$c_3$也是方程的解。
+				
+				\item 
+				
+				方程解的形式为$\displaystyle y=e^{-\int_{x_0}^{x}p(t)dt}\left(c+\int_{x_0}^{x}e^{\int_{x_0}^{s}p(t)dt}q(s)ds \right),\enspace \forall c$，设$p(x)$的定义域为$I$，则由$\int_{x_0}^{x}p(t)dt$在$I$上$C^1$
+				，$e^{\pm\int_{x_0}^{x}p(t)dt}$。又$q$连续，则$\int_{x_0}^{x}e^{\int_{x_0}^{s}p(t)dt}q(s)ds \enspace \in C^1(I)$，于是$y\in C^1(I)$，即$y$在整个$I$上有定义。
+				
+				假设$y$在$I$外还有定义，于是$p$在$I$外也有定义，矛盾。
+				
+				\item 
+				设$y=\phi_1(x)\text{和}\phi_2(x)$是方程$\displaystyle \frac{dy}{dx}+p(x)y=q(x)$的解，于是$(\phi_1(x)-\phi_2(x))'+p(x)(\phi_1(x)-\phi_2(x))=0$，于是$\phi_1(x)-\phi_2(x)$是对应的齐次方程的解。
+				于是$\displaystyle\phi_1(x)=\phi_2(x)+ce^{-\int_{x_0}^{x}p(t)dt}$
+				
+				\item 由齐次方程的解不相交，有线性方程的解也不相交
+				
+			\end{itemize}
+			
+		\end{thmpf}
+		
+		\begin{remark}
+			
+			这里可以看出齐次方程的全体解构成一个线性空间，由通解可知，此空间的维数为1，它的一个基为$e^{-\int_{x_0}^{x}p(t)dt}$
+			
+		\end{remark}
+		
+		\begin{example}[解一阶线性微分方程]
+			求解微分方程$\displaystyle \frac{dy}{dx}+y=x^2$
+			
+			两端乘 $e^x$得$\displaystyle \frac{d}{dx}(e^xy)=e^xx^2$,
+			两端积分得$e^xy=x^2e^x-2xe^+2e^x+c$
+			
+			于是$y=x^2-2x+2+ce^x,\enspace \forall c$
+		\end{example}
+		
+		\begin{example}[利用一阶线性微分方程的解做证明]
+			
+			设函数$f(x)\in C^1[0,+\infty),\enspace a(x)$连续，且存在常数$c_0>0\enspace s.t.\enspace a(x)\geq c_0$，配备条件$\displaystyle\lim\limits_{x\to +\infty}(f'(x)+a(x)f(x))=0$，证明：$\displaystyle\lim\limits_{x\to +\infty}f(x)=0$
+			
+			\begin{pf}
+				
+				令$g(x)=f'(x)+a(x)f(x)$，于是$\displaystyle\lim\limits_{x\to +\infty}g(x)=0$，而上式可以看成$f(x)$的微分方程，于是利用\nameref{algorithm:一阶齐次线性微分方程的解法}可得
+				$\displaystyle f(x)=\frac{f(0)+\int_{0}^{x}e^{\int_{0}^{t}a(s)ds}g(t)dt}{e^{\int_{0}^{x}a(t)dt}}$
+				
+				又由$\displaystyle a(x)\geq c_0>0,\enspace \lim\limits_{x\to +\infty}e^{\int_{0}^{x}a(t)dt}\geq \lim\limits_{x\to +\infty}e^{\int_{o}^{x}c_0dt}=+\infty$
+				
+				利用L'Hospital法则，$\lim\limits_{x\to +\infty}f(x)=\lim\limits_{x\to +\infty}\frac{e^{\int_{0}^{x}a(t)dt}g(x)}{a(x)e^{\int_{0}^{x}a(t)dt}}=\lim\limits_{x\to +\infty}\frac{g(x)}{a(x)}=0$
+				
+			\end{pf}
+			
+		\end{example}
+		
+	\section{积分因子}
+		
+		由\nameref{algorithm:变量分离方程化恰当方程}和\nameref{algorithm:一阶线性微分方程的解法}可知，对变量分离方程$P_1(x)P_2(y)dx+Q_1(x)Q_2(y)dy=0$以及一阶线性方程
+		$y'+p(x)y=q(x)$，都可以找到一个函数，使得此函数乘上微分方程之后变为恰当方程。
+		
+		\begin{definition}[积分因子]
+			
+			对方程$P(x,y)dx+Q(x,y)dy=0$，若存在非零可微函数$\mu (x,y), \Phi(x,y)$
+			使得$\mu(x,y)P(x,y)dx+\mu(x,y)Q(x,y)dy=d\Phi(x,y)$
+			且$\Phi(x,y)$光滑，此时有
+			$\displaystyle \frac{\partial(\mu P)}{\partial y}=\frac{\partial (\mu Q)}{\partial x}=\frac{\partial^2\Phi}{\partial x\partial y}$
+			此时称$\mu(x,y)$为原方程的一个积分因子。
+			
+		\end{definition}
+		
+		对于一阶微分方程的对称形式，求积分因子等价于求解偏微分方程
+		
+		$\displaystyle P(x,y)\frac{\partial \mu}{\partial y} - Q(x,y)\frac{\partial \mu}{\partial x}=(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y})\mu (x,y)$
+		，理论上说，这个偏微分方程的非零解总是存在（记得补特征线证明），但其求解又归于方程$P(x,y)dx+Q(x,y)dy=0$的求解。但我们可以给出一些特殊情况。
+		
+		
+		\begin{thmpf}[偏微分方程退化为一元ODE的两类情形]
+			
+			对于偏微分方程	$\displaystyle P(x,y)\frac{\partial \mu}{\partial y} - Q(x,y)\frac{\partial \mu}{\partial x}=(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y})\mu (x,y)$，
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 
+					它有一个只依赖于$x$的解$\mu(x)$的充要条件是，$\displaystyle G=-\frac{\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}}{Q(x,y)}$只依赖于$x$，
+					
+					此时有$\displaystyle \mu(x)=e^{\int_{x_0}^{x}G(t)dt}$
+					
+				\item 
+					它有一个只依赖于$y$的解$\mu(y)$的充要条件是，$\displaystyle H=\frac{\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}}{P(x,y)}$只依赖于$y$，
+					
+					此时有$\displaystyle \mu(y)=e^{\int_{y_0}^{y}H(s)ds}$
+				
+			\end{itemize}
+			
+			\pfp
+			
+				这里只对第一点作出证明，第二点的证明是类似的。
+				
+				假设此方程有一个只依赖于$x$的解$\mu(x)$，代入方程得
+				$\displaystyle -\mu'(x)Q(x,y)=\mu(x)(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y})$
+				，于是$\displaystyle -\frac{\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}}{Q(x,y)}=\frac{\mu'(x)}{\mu(x)}$
+				，这就是$G$，它只依赖于$x$，反之，若$G$只依赖于$x$，由此式得出$\mu(x)$满足方程。
+				
+				由于此式是一阶齐次线性方程，可知$\displaystyle \mu(x)=e^{\int_{x_0}^{x}G(t)dt}$
+			
+		\end{thmpf}
+		
+		\begin{example}
+			求解微分方程$(3x^2y+2xy+y^3)dx+(x^2+y^2)dy=0$
+			
+			这里有$P(x,y)=3x^2y+2xy+y^3,\enspace Q(x,y)=x^2+y^2$，则$\displaystyle -\frac{\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}}{Q(x,y)} = \frac{-3(x^2+y^2)}{x^2+y^2} = -3$，与$y$无关，于是根据上述定理，$\exists \mu(x)=e^{3x}\neq 0$
+			
+			将$\mu(x)$乘到方程两端，得到$\displaystyle d\bigl(e^{3x}(x^2y+\frac{1}{3}y^3) \bigr)=0$，
+			
+			于是通积分为
+			$\displaystyle e^{3x}(x^2y+\frac{1}{3}y^3) =c,\enspace \forall c$
+			
+			
+		\end{example}
+		\newpage
+		
+		\begin{thmpf}[积分因子判别法]
+			
+			
+			$P(x,y)dx+Q(x,y)dy=0$有形如$\mu = \mu(\Phi(x,y)) $的积分因子的充要条件是$\displaystyle \frac{\frac{\partial P}{\partial y}-\frac{\partial Q}{\partial x}}{Q\frac{\partial \Phi}{\partial x}-P\frac{\partial \Phi}{\partial y}}=f(\Phi(x,y))$
+			，其中$f$是一元函数，这里分母不为0。
+			
+			\pfp
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item $\mu(\Phi)$ 是积分因子当且仅当 $\mu(\Phi)\bigl(P\,dx+Q\,dy\bigr)$ 恰当，即
+				$\displaystyle\frac{\partial(\mu(\Phi)P)}{\partial y}=\frac{\partial(\mu(\Phi)Q)}{\partial x}$。即
+				$\displaystyle\mu'(\Phi)\frac{\partial \Phi}{\partial y}P+\mu(\Phi)\frac{\partial P}{\partial y} = \mu'(\Phi)\frac{\partial \Phi}{\partial x}Q+\mu(\Phi)\frac{\partial Q}{\partial x}$，整理得
+				
+				$\displaystyle \mu'(\Phi)(P\frac{\partial \Phi}{\partial y}-Q\frac{\partial \Phi}{\partial x}) = \mu(\Phi)(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y})$，于是
+				$\displaystyle \frac{\frac{\partial P}{\partial y}-\frac{\partial Q}{\partial x}}{Q\frac{\partial \Phi}{\partial x}-P\frac{\partial \Phi}{\partial y}}=\frac{\mu'(\Phi)}{\mu(\Phi)}$，
+				
+				这里的$\displaystyle\frac{\mu'(\Phi)}{\mu(\Phi)}$即可写为$f(\Phi)$的形式。
+				于是有$\displaystyle \frac{1}{\mu}\frac{d\mu}{d\Phi}=f(\Phi)$，求这个微分方程，有
+				
+				$\displaystyle ln|\mu|=\int f(\Phi)d\Phi+C$
+				，于是$\displaystyle \mu(\Phi(x,y)) = ce^{\int f(\Phi(x,y))d\Phi(x,y)} = ce^{\int_{\Phi_0}^{\Phi} f(s)ds}$
+				
+				\item 假设存在$f(\Phi)$使得定理式子成立，那么令$\mu$为上述证明所求得的函数，可以通过上述式子验证此时$\mu$为积分因子。
+			\end{itemize}
+			
+			注意可以找到不同的$\Phi$以确定不同的积分因子族。
+			
+		\end{thmpf}
+		
+		
+		\begin{example}[积分因子的结构定理]
+			
+			设函数$P(x,y),Q(x,y),\mu_1(x,y),\mu_2(x,y)$连续可微，其中$\mu_1(x,y),\mu_2(x,y)$都是方程$P(x,y)dx+Q(x,y)dy=0$的积分因子，且
+			$\displaystyle \frac{\mu_1(x,y)}{\mu_2(x,y)}$不恒为常数。证明：$\displaystyle \frac{\mu_1(x,y)}{\mu_2(x,y)}=c，\enspace \forall c$是该方程的通积分，
+			
+			\begin{pf}
+				由于$\mu_1(x,y),\mu_2(x,y)$都是方程$P(x,y)dx+Q(x,y)dy=0$的积分因子，存在可微函数$\Phi_1(x,y),\Phi_2(x,y)$使得
+				\[ \mu_1(x,y)P(x,y)dx+\mu_1(x,y)Q(x,y)dy = d\Phi_1(x,y)\]
+				\[ \mu_2(x,y)P(x,y)dx+\mu_2(x,y)Q(x,y)dy = d\Phi_2(x,y)\]
+				求得$\displaystyle
+				\begin{vmatrix}
+					\frac{\partial \Phi_1}{\partial x} & \frac{\partial \Phi_1}{\partial y} \\
+					\frac{\partial \Phi_2}{\partial x} & \frac{\partial \Phi_2}{\partial y}
+				\end{vmatrix}
+				= 0$，因此存在一元可微函数$g$使得$\Phi_1(x,y)=g(\Phi_2(x,y))$，于是
+				
+				$d\Phi_1(x,y)=g'(\Phi_2)d\Phi_2(x,y)$，于是$\displaystyle \frac{\mu_1(x,y)}{\mu_2(x,y)}=\frac{d\Phi_1}{d\Phi_2}=g'(\Phi_2)$
+				
+				又由$\Phi_2(x,y)=c$为通积分，$\displaystyle g'(\Phi_2)=\frac{\mu_1(x,y)}{\mu_2(x,y)}$也是通积分。
+				
+			\end{pf}
+			
+		\end{example}
+		
+		\begin{example}[对非齐次方程的变元作平移化齐次方程]
+			求解微分方程$\displaystyle \frac{dy}{dx}=\frac{ax+by+c}{mx+ny+l}$，其中$a,b,c,m,n,l$为常数。
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 第一种方法，可以使用变换：$u=ax+by+c,\enspace v=mx+ny+l$，则
+				
+				$\displaystyle \frac{du}{dv}=\frac{adx+bdy}{mdx+ndy}=\frac{a+b\frac{dy}{dx}}{m+n\frac{dy}{dx}}=\frac{a+b\frac{u}{v}}{m+n\frac{u}{v}}=\frac{av+bu}{mv+nu}$，这是齐次方程。
+				
+				\item 第二种方法，当$an\neq bm$时，可以将$c,l$分解为和$a,b,m,n$相关的数，然后对$x,y$施加平移变换消去$c,l$，这样就变为一个齐次方程。
+				
+				当$an=bm$时，直接令$u=mx+ny$这样就变为一个变量分离方程
+			\end{itemize}
+		\end{example}
+		
+		\begin{example}[Bernoulli方程]
+			求解bernoulli方程$\displaystyle \frac{dy}{dx}+p(x)y=q(x)y^n$
+			
+			当$n=0$时，它就是一阶线性微分方程。
+			
+			当$n=1$时，它就是变量分离方程。
+			
+			现在讨论$n\neq 0,1$的情形：令$u=y^{1-n}$则方程变为$\displaystyle \frac{du}{dx}+(1-n)p(x)u=(1-n)q(x)$，这是一阶线性微分方程。
+			
+			另外，$n>0$时有特解$y\equiv 0$
+		\end{example}
+		
 	\section{一阶隐式微分方程}
+		
+		\begin{definition}[一阶隐式微分方程]
+			此类微分方程有形式$f(x,y,y')$，其中$F$是连续可微函数，$y'$没有显式方程。
+		\end{definition}
+		
+		\begin{algorithm}[微分法]
+			针对可以将$y$显式表示的方程，即$\displaystyle y=f(x,p),\enspace p=\frac{dy}{dx}$，其中$f$连续可微。
+			
+			将此方程两端求导，得$\displaystyle p=\frac{dy}{dx}=\frac{\partial f}{\partial x}+\frac{\partial f}{\partial p}\frac{dp}{dx}$
+			，即$\frac{\partial f}{\partial p}\frac{dp}{dx} = p-\frac{\partial f}{\partial x}$，这是关于$\displaystyle x,p,\frac{dp}{dx}$也就是$x,y',y''$的一阶微分方程，若能求出其解$p=p(x)$，则原方程有解$y=f(x,p(x))$
+		\end{algorithm}
+		
+		\begin{example}[Clairaut方程]
+			求解Clairaut方程$\displaystyle y=xp+f(p),\enspace p=\frac{dy}{dx}$，其中$f''(p)\neq 0$
+			
+			使用微分法，求导得$\displaystyle p=p+(x+f'(p))\frac{dp}{dx}$，于是$\displaystyle (x+f'(p))\frac{dp}{dx}=0$
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 由$\displaystyle \frac{dy}{dx}=0$得$p=c,\enspace \forall c$，则原方程有通解$y=cx+f(c)$
+				
+				\item 由$x+f'(p)=0$得到原方程得另一个解$x=-f'(p),\enspace y=-f'(p)p+f(p)$，此时$p$是参数。
+			
+			\end{itemize}
+			
+			可以看到第一类解是一族截距和斜率有关的直线。现在分析第二类解。由于$f''(p)\neq 0$，可以从$x=-f'(p)$解出$p=u(x)$，则曲线可以写为
+			$\Gamma : y=xu(x)+f(u(x))$，于是$\displaystyle y'=u(x),\enspace y''=u'=-\frac{1}{f''(p)}\neq 0$，即曲线$\Gamma$不是直线。
+			
+			$\Gamma$还有一个性质：它在任一点处均与第一类解的直线族中的某一条相切：$\forall (x_0,y_0)\in \Gamma,\enspace y'=u(x_0)$，于是相切直线为$y=u(x_0)x+f(u(x_0))$。这表明在曲线$\Gamma$的每一点处均有原方程的两个解。
+		\end{example}
+		
+		\begin{algorithm}[参数法]
+			
+			可以将$f(x,y,y')$看作$(x,y,p)$空间中的一张曲面，所以可以使用曲面的参数形式求解：
+			
+			假设解曲面的参数形式为$x=x(u,v),\enspace y=y(u,v),\enspace p=p(u,v)=y'$，由$dy=pdx$得到$\displaystyle \frac{\partial y}{\partial u}du+\frac{\partial y}{\partial v}dv=p(u,v)(\frac{\partial x}{\partial u}du+\frac{\partial x}{\partial v}dv)$
+			，这是一个关于变量$u,v$的显式微分方程，假设它有解$v=v(u,c)$，其中$c$为常数，则原方程有解$x=x(u,v(u,c)),\enspace y=y(u,v(u,c))$
+			
+		\end{algorithm}
+		
+		\begin{example}
+			求解微分方程$x=y'^3+y'$
+			
+			引入参数$p=y'$，则有$x=p^3+p,\enspace dy=pdx=p(3p^2+1)dp$，这是变量分离方程，解得$\displaystyle y=\frac{3}{4}p^4+\frac{1}{2}p^2+c,\enspace \forall c$，则原方程的解为$\displaystyle x=p^3+p,\enspace y=\frac{3}{4}p^4+\frac{1}{2}p^2+c,\enspace \forall c$，其中$p$为参数
+		\end{example}
+		
+		
+	\newpage
 	\section{典型应用举例}
 	
+		\begin{definition}[等角轨线]
+			假设在平面上给定了由方程$\Phi(x,y,c)=0$确定的以$c$为参数的曲线族，求另一个曲线族$\Psi(x,y,K)=0$使得$\Psi$中的任意一条曲线与$\Phi$的每一条曲线相交成定角$\alpha,\enspace \displaystyle -\frac{\pi}{2}<\alpha\leq\frac{\pi}{2}$，以逆时针方向为正向，其中$K$为参数，称$\Psi$为$\Phi$的等角轨线族，当$\displaystyle \alpha=\frac{\pi}{2}$时，称$\Psi$为$\Phi$的正交轨线族
+		\end{definition}
+		
+		\begin{algorithm}[解等角轨线]
+			假设$\displaystyle \frac{\partial \Phi}{\partial c}\neq 0$，
+			
+			由$\Phi(x,y,c)=0,\enspace \displaystyle \frac{\partial \Phi}{\partial x}(x,y,c)dx+\frac{\partial \Phi}{\partial y}(x,y,c)dy=0$
+			消去参数$c$得到曲线族在点 $(x,y)$处的切线斜率$\displaystyle \frac{dy}{dx}=H(x,y),\enspace H(x,y)=-\frac{\frac{\partial \Phi}{\partial x}(x,y,c(x,y))}{\frac{\partial \Phi}{\partial y}(x,y,c(x,y))}$，这里$c=c(x,y)$是由$\Phi(x,y,c)=0$确定的函数。
+			
+			记与曲线族在$(x,y)$处相交成定角$\alpha$的曲线在该点的切线斜率为$y'$：
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 当$\alpha\neq\displaystyle\frac{\pi}{2}$时，$tan\alpha=\displaystyle\frac{y'-H(x,y)}{1+y'H(x,y)}$即
+				$\displaystyle y'=\frac{H(x,y)+tan\alpha}{1-H(x,y)tan\alpha}$
+				
+				\item 当$\alpha=\displaystyle\frac{\pi}{}2$时，$y'=\displaystyle -\frac{1}{H(x,y)}$
+				
+			\end{itemize}
+			求解即得曲线族。
+		\end{algorithm}
+		
+		\begin{example}
+			求与曲线族$y=xln(cx)$相交成$\displaystyle -\frac{\pi}{4}$的曲线族，其中$c$为任意非零常数。
+			
+			先求出给定曲线族在任一点$(x,y)$处的切线斜率$\displaystyle \frac{dy}{dx}=ln(cx)+1=\frac{y}{x}+1$
+			。于是所求曲线族在$(x,y)$处的切线斜率$y'$满足$\displaystyle \frac{y'-(\frac{y}{x}+1)}{1+y'(\frac{y}{x}+1)}=tan(-\frac{\pi}{4})=-1$
+			，整理得$\displaystyle y'=\frac{y}{2x+y}$，这是齐次方程，令$y=ux$则$\displaystyle x\frac{du}{dx}=-\frac{u+u^2}{2+u}$，这是一个变量分离方程，
+			
+			解得$u\equiv -1$和$K=\displaystyle\frac{u^2x}{1+u} ,\enspace \forall K$，代入$y=ux$得原方程的解为
+			
+			$y=-x$和$y^2=K(x+y) ,\enspace \forall K$
+		\end{example}
+		
+		\begin{definition}[Riccati方程]
+
+			设$a(x),b(x),c(x)$是某个区间$I$上的连续函数，且$a(x)\neq 0$，则称$\displaystyle \frac{dy}{dx}=a(x)y^2+b(x)y+c(x)$为Riccati方程
+
+		\end{definition}
+		
+		\begin{thmpf}[Riccati方程能用初等积分法求解的情形-1]
+			
+			当$a(x)\equiv a_0$为常数，$b(x)\equiv 0,c(x)=c_0x^m$时，当且仅当$m=0,-2$以及$m=\displaystyle\frac{-4k}{2k+1},\frac{-4k}{2k-1},\enspace k\in \mathbb{N}^+$时，可以使用初等积分法求出方程的解
+			
+			\pfp
+			
+			Riccati方程的诸多性质需要之后的理论学习才能证明，这里只验证这个定理的部分充分性：
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 当$m=0$时，方程变为$\displaystyle \frac{dy}{dx}=a_0y^2+c_0$
+				
+				\item 当$m=-2$时，令$u=xy$，方程变为$\displaystyle\frac{du}{dx}=\frac{a_0u^2+u+c_0}{x}$
+				
+			\end{itemize}
+			
+			它们都是变量分离方程，于是初等积分法可解。
+			
+		\end{thmpf}
+		
+		\begin{thmpf}[Riccati方程能用初等积分法求解的情形-2]
+			
+			另外，如果已经知道了它的某些解，那么它也可以使用初等积分法求解：
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 假设$y=\phi(x)$是Riccati方程$\displaystyle \frac{dy}{dx}=a(x)y^2+b(x)y+c(x)$的解，则该方程的所有解可以通过求解如下的Bernoulli方程得到:$u'=a(x)u^2+(2a(x)\phi(x)+b(x))u$
+				
+				\item 假设$y=\phi_1(x),y=\phi_2(x)$是方程的两个不同的解，它们共同的存在区间为$J \subset I$，则方程的任意解$y$满足
+				$\displaystyle \frac{y-\phi_1(x)}{y-\phi_2(x)}=ce^{\int_{x_0}^{x}a(s)(\phi_1(s)-\phi_2(s))ds}$，其中$c$为常数，$x,x_0\in J$
+				
+				\item 假设$y=\phi_i(x)(i=1,2,3)$为方程的三个不同的解，它们共同的存在区间为$J$，则方程的任意解$y$满足
+				$\displaystyle\frac{y-\phi_1(x)}{y-\phi_2(x)}$和$\displaystyle\frac{\phi_3(x)-\phi_1(x)}{\phi_3(x)-\phi_2(x)}$成比例
+			\end{itemize}
+			
+			\pfp
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 由已知条件。有$\displaystyle\frac{dy}{dx}=a(x)y^2+b(x)y+c(x),\enspace\frac{d\phi(x)}{dx}=a(x)\phi(x)^2+b(x)\phi(x)+c(x)$
+				，相减得$\displaystyle\frac{d(y-\phi(x))}{dx}=a(x)(y-\phi(x))^2+(2a(x)\phi(x)+b(x))(y-\phi(x))$，令$u=y-\phi(x)$
+				则$u$满足Bernoulli方程
+				$u'=a(x)u^2+(2a(x)\phi(x)+b(x))u$。
+				注意到$u=0$时恰好对应已知解$y=\phi(x)$，不妨令$u\neq 0$，于是$v=\displaystyle\frac{1}{u}$满足方程
+				$\displaystyle\frac{dv}{dt}=-(2a(x)\phi(x)+b(x))v-a(x)$，这是一个一阶线性微分方程，于是可以解出
+				\[v(x)=e^{-\int_{x_0}^{x}(2a(t))\phi(t)+b(t)dt}\bigl(c-\int_{x_0}^{x}a(t)e^{\int_{x_0}^{t}(2a(s)\phi(s)+b(s))ds}dt\bigr),\enspace \forall c\]
+				则此时Riccati方程的解为$\displaystyle y(x)=\phi(x)+e^{\int_{x_0}^{x}(2a(t))\phi(t)+b(t)dt}\bigl(c-\int_{x_0}^{x}a(t)e^{\int_{x_0}^{t}(2a(s)\phi(s)+b(s))ds}dt\bigr)^{-1},\enspace\forall c$
+				
+				\item 由前面讨论知
+				\[\displaystyle\frac{d(y-\phi_1(x))}{dx}=a(x)(y-\phi_1(x))^2+(2a(x)\phi_1(x)+b(x))(y-\phi_1(x))\]
+				\[\displaystyle\frac{d(y-\phi_2(x))}{dx}=a(x)(y-\phi_2(x))^2+(2a(x)\phi_2(x)+b(x))(y-\phi_2(x))\]
+				于是
+				$\displaystyle\frac{\frac{d(y-\phi_1(x))}{dx}}{y-\phi_1(x)}-\frac{\frac{d(y-\phi_2(x))}{dx}}{y-\phi_2(x)}=a(x)(\phi_1(x)-\phi_2(x))$
+				，积分得到
+				
+				$\displaystyle \ln{\left|\frac{y-\phi_1(x)}{y-\phi_2(x)} \right|}=c+\int_{x_0}^{x}a(s)(\phi_1(s)-\phi_2(x))ds$
+				，于是$\displaystyle \frac{y-\phi_1(x)}{y-\phi_2(x)}=ce^{\int_{x_0}^{x}a(s)(\phi_1(s)-\phi_2(x))ds}$
+				
+				\item 由上述可知
+				\[\displaystyle \frac{y-\phi_1(x)}{y-\phi_2(x)}=c_1e^{\int_{x_0}^{x}a(s)(\phi_1(s)-\phi_2(x))ds}\]
+				\[\displaystyle \frac{\phi_3(x)-\phi_1(x)}{\phi_3(x)-\phi_2(x)}=c_2e^{\int_{x_0}^{x}a(s)(\phi_1(s)-\phi_2(x))ds}\]
+				其中$c_1,c_2$为常数，上面两式相除即得证。
+				
+			\end{itemize}
+			
+		\end{thmpf}
+		
+		\begin{remark}
+			上面的证明需要$\phi_i(x)$是不同的解，
+			
+			下一章给出的解的唯一性可以说明$\forall x\in J,\enspace \phi_i(x)\neq\phi_j(x)$
+			
+			(这里记得放引用链接)
+		\end{remark}
+		
+	\section{几种可降阶的高阶方程}	
+		
+		第一类是方程$F(x,y^{(k)},y^{(k+1)},...,y^{(n)})=0$，只需令$z=y^{(k)}$即可降阶。然后对新的方程$F(x,z,z',z'',...,z^{(n-k)})$的解积分$k$次即可。
+		
+		第二类是方程$F(y,y',y'',...,y^{(n)})=0$，不含$x$，此时可以令$y'=p$使方程降低一阶。
+		
+		第三类称作恰当导数方程，形如$F(x,y,y',y'',..,y^{(n)})=0$，但可以找到$\Phi(x,y,y',y'',..,y^{(n-1)})=F$，此时可以先对整个方程积分以降阶，然后求解$\Phi(x,y,y',y'',..,y^{(n-1)})=c,\enspace \forall c$
+		
+	\section{变分法简介}
+		
+		这一部分在笔者学习泛函分析时会重写。
+		
+		\begin{definition}[泛函]
+			对于给定的函数集合$\{y(x) \}$，将其映射到数集上的的映射称为泛函。
+		\end{definition}
+		
+		\begin{example}[最小旋转曲面问题]
+			
+			在$xOy$平面上给定两个点$A(a_0,b_0),B(a_1,b_1)$，考虑连接两点的曲线$y=y(x)$构成的集合，映射$S$将每个$y(x)$映射到其绕$x$轴所形成的曲面面积$S(y(x))$上。要找曲面面积的最小值。
+			
+			这个泛函为$\displaystyle S[y(x)]=2\pi\int_{a_0}^{a_1}y(x)\sqrt{1+y'^2(x)}dx$
+			
+		\end{example}
+		
+		\begin{example}[捷线问题]
+			
+			在$xOy$平面上给定两个点$A(0,0),B(a_1,b_1)$，考虑连接两点的曲线$y=y(x)$构成的集合，映射$t$将每个$y(x)$映射到质点受到沿$y$轴正方向的重力从$a$点下滑到$b$点的时间$t(y(x))$上。要找时间的最小值。
+			
+			这个泛函为$\displaystyle t[y(x)]=\int_{0}^{a_1}\frac{\sqrt{1+y'^2}}{sqrt{2gy}}dx$
+			
+		\end{example}
+		
+		\begin{theorem}[变分学基本引理]
+			设函数$f(x)$在$[a,b]$上连续，若$\forall g(x)\in \mathbb{C}[a,b]$且$g(a)=g(b)=0$，恒有$\displaystyle\int_{a}^{b}f(x)g(x)dx=0$
+			，则$f(x)\equiv 0,\enspace\forall x\in [a,b]$
+		\end{theorem}
+		
+		\begin{thmpf}[用变分法化泛函极值问题为欧拉方程]
+			
+			设$D$是定义在区间$[a,b]$上的满足边界条件$y(a)=A,y(b)=B$的所有连续可微函数$y(x)$组成的函数类。三元函数$F(x,y,y')$对于其每个变元都是二阶连续可微的，在$D$上定义泛函$J[y(x)]=\displaystyle\int_{a}^{b}F(x,y,y')dx$。若$D$中函数$y=y_0(x)$使得泛函取得极值，则$y_0(x)$必为微分方程$\displaystyle \frac{\partial F}{\partial y}-\frac{d}{dx}\bigl(\frac{\partial F}{\partial y'}\bigr)=0$的解。
+			
+			\pfp
+			
+			对$\forall y(x)\in D$，令$y(x,s)=y_0(x)+s(y(x)-y_0(x)),\enspace \forall s\in \mathbb{R}$，这里可以验证$y(x,s)\in D$。称$y(x)-y_0(x)$为函数$y(x)$的变分，记作$\delta y$
+			
+			于是$y(x,s)=y_0(x)+s\delta y$，把它代入到泛函中得关于$s$的函数
+			
+			$\displaystyle G(s)=\int_{a}^{b}F(x,y_0+s\delta y,y_0'+s\delta y')dx$。根据设定，泛函$J$在$y=y_0$处取得极值，则函数$G(s)$在$s=0$处取得极值，则$G'(0)=0$，接下来求$G'(s)$并代入$0$。
+			
+			$G'(s)=\displaystyle\int_{a}^{b}\frac{\partial}{\partial s}F(x,y_0+s\delta y,y_0'+s\delta y')dx$
+			
+			$\displaystyle =\int_{a}^{b}\frac{\partial F(x,y_0+s\delta y,y_0'+s\delta y')}{\partial y}\delta ydx+\int_{a}^{b}\frac{\partial F(x,y_0+s\delta y,y_0'+s\delta y')}{\partial y'}\delta y'dx$
+			
+			由于$\displaystyle\left.\delta y \right|_{a}^{b}=(y(b)-y_0(b))-(y(a)-y_0(a))=0$，由分部积分有
+			
+			$\displaystyle\int_{a}^{b}\frac{\partial F(x,y_0+s\delta y,y_0'+s\delta y')}{\partial y'}\delta y'dx$
+			
+			$\displaystyle=\left.\frac{\partial F(x,y_0+s\delta y,y_0'+s\delta y')}{\partial y'}\delta y\right|_{a}^{b}-
+			\int_{a}^{b}\frac{d}{dx}\frac{\partial F(x,y_0+s\delta y,y_0'+s\delta y')}{\partial y'}\delta y$
+			
+			$\displaystyle=\int_{a}^{b}\frac{d}{dx}\frac{\partial F(x,y_0+s\delta y,y_0'+s\delta y')}{\partial y'}\delta y$
+			
+			于是$G'(s)=\displaystyle\int_{a}^{b}\frac{\partial F(x,y_0+s\delta y,y_0'+s\delta y')}{\partial y}\delta ydx
+			-\frac{d}{dx}\int_{a}^{b}\frac{\partial F(x,y_0+s\delta y,y_0'+s\delta y')}{\partial y'}\delta y$
+			
+			此时代入$s=0$得$G'(0)=\displaystyle\int_{a}^{b}[\frac{\partial F(x,y_0,y_0')}{\partial y}-\frac{d}{dx}\frac{\partial F(x,y_0,y_0')}{\partial y'}]\delta ydx=0$，由变分学基本引理，由$\delta y$是任意函数，$F'_y-\displaystyle\frac{d}{dx}F'_{y'}$
+			
+		\end{thmpf}
+		
+		\begin{definition}[欧拉方程]
+			
+			上述方程$\displaystyle \frac{\partial F}{\partial y}-\frac{d}{dx}\bigl(\frac{\partial F}{\partial y'}\bigr)=0$
+			称为欧拉方程。求泛函的极值可以先求欧拉方程的解，它的解是泛函的稳定曲线。泛函的极值一定在稳定解上取到。
+			
+		\end{definition}
+		
+		\begin{algorithm}[几类特殊欧拉方程的降阶法]
+			
+			下面介绍几种可降阶的欧拉方程及它们的降阶方法：
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 函数不显含$y'$，即$F(x,y,y')=F(x,y)$。此时由于$F'_{y'}=0$，欧拉方程化简为$F'_y(x,y)=0$
+				
+				\item 函数不显含$y$，即$F(x,y,y')=F(x,y')$。此时由于$F'_{y}=0$，欧拉方程为$\displaystyle\frac{d}{dx}\bigl(\frac{\partial F}{\partial y'}\bigr)=0$即$\displaystyle\bigl(\frac{\partial F}{\partial y'}\bigr)=C$
+				
+				\item 函数不显含$x$，即$F(x,y,y')=F(y,y')$。此时由于$F''_{xy'}=0$，欧拉方程为
+				
+				$\displaystyle \frac{\partial F}{\partial y}-\frac{d}{dx}\bigl(\frac{\partial F}{\partial y'}\bigr)=
+				F'_y-F''_{xy'}-F''_{yy'}y'-F''_{y'y'}y''=F'_y-F''_{yy'}y'-F''_{y'y'}y''=0$，两侧乘$y'$得
+				
+				恰当导数方程
+				$\displaystyle\frac{d}{dx}\bigl(F-y'F'_{y'}\bigr)=0$，即$F-y'F'_{y'}=C$
+				
+				\item 函数只含$y'$。由于$F'_y=F''_{xy'}=F''_{yy'}=0$，方程为$F''_{y'y'}=0$或$y''=0$
+				
+			\end{itemize}
+			
+			
+		\end{algorithm}
+		
+		
+		\begin{example}[最小旋转曲面问题的求解]
+			
+			求泛函$\displaystyle S[y(x)]=2\pi\int_{a_0}^{a_1}y(x)\sqrt{1+y'^2(x)}dx$的极值函数
+			
+			设$F(x,y,y')=\displaystyle y\sqrt{1+y'^2}$，不显含$x$，则欧拉方程为$\displaystyle y\sqrt{1+y'^2}-\frac{yy'^2}{\sqrt{1+y'^2}}=C$
+			，化简得$\displaystyle\frac{y}{\sqrt{1+y'^2}}=C$。令$y'=sinh(t),\enspace y=Ccosh(t)$，则$dx=\displaystyle\frac{dy}{y'}=Cdt$，从而$x=Ct+C_2$，则$y=Ccosh(t)$，消去$t$得$y=Ccosh\displaystyle\frac{x-C_2}{C}$。这是一族悬链线。
+			
+		\end{example}
+		
+		\begin{example}[捷线问题]
+			
+			同理，泛函$\displaystyle t[y(x)]=\int_{0}^{a_1}\frac{\sqrt{1+y'^2}}{sqrt{2gy}}dx$的极值函数为
+			
+			$\displaystyle x=\frac{C}{2}(\theta-sin\theta),\enspace y=\frac{C}{2}(1-cos\theta)$，这是摆线方程。
+			
+		\end{example}
 	
 	
-	
-	
+	\chapter{解的存在性和唯一性}
+		
+		本章讨论微分方程满足何种条件时解一定存在，并讨论解的延伸，奇解的存在性何判别条件。这里我们取$\mathbb{R}^1$上的微分方程讨论，而$\mathbb{R}^{n>1}$的讨论和结论是类似的。
+		
+	\section{预备知识}
+		
+		首先介绍一个常见的不等式，经常用于微分方程解的估计，使用该不等式证明解的存在性是常微分方程研究中一类常见方法（记得贴跳转链接）
+		
+		\begin{lempf}[Gronwall不等式]
+			
+			假设函数$f(x),g(x)$在区间$[a,b]$上连续，$g(x)\geq 0$，$c$是一个常数，若$f(x)\leq c+\displaystyle\int_{a}^{x}g(s)f(s)ds$，则
+			$\displaystyle f(x)\leq ce^{\int_{a}^{x}g(s)ds}$
+			
+			\pfp
+			
+			设$\Phi(x)=\displaystyle\int_{a}^{x}g(s)f(s)ds$，则$\Phi'(x)=g(x)f(x)\leq g(x)(c+\Phi(x))$。
+			
+			整理得$\Phi'(x)-g(x)\Phi(x)\leq cg(x)$，考虑$\mu\Phi'(x)-\mu g(x)\Phi(x)$是否为某个函数的导数。解得$\displaystyle \mu=e^{-\int_{a}^{x}g(s)ds}$在这个不等式两端乘以$\displaystyle e^{-\int_{a}^{x}g(s)ds}$并积分，得到
+			
+			$\displaystyle e^{-\int_{a}^{x}g(s)ds}\Phi(x)-e^{-\int_{a}^{a}g(s)ds}\Phi(a)\leq\int_{a}^{x}cg(s)e^{-\int_{a}^{s}g(t)dt}ds$
+			
+			由$\Phi(a)=0$，又注意到$\displaystyle g(s)e^{-\int_{a}^{s}g(t)dt}=-\frac{d}{ds}e^{\int_{a}^{s}g(t)dt}$，于是有$\displaystyle\Phi(x)\leq c\bigl(e^{\int_{a}^{x}g(s)ds}-1\bigr)$
+			
+			于是$f(x)\leq\displaystyle c+\Phi(x)\leq ce^{\int_{a}^{x}g(s)ds}$
+			
+		\end{lempf}
+		
+		\begin{colpf}[Gronwall不等式的推论]
+			
+			在\nameref{lemma:Gronwall不等式}中，当$f(x)\geq 0,\enspace c\leq 0$时，$f(x)\equiv 0$
+			
+			\pfp
+			
+			由于$f(x)\leq\displaystyle c+\Phi(x)\leq ce^{\int_{a}^{x}g(s)ds}$，最右侧$g(s)\geq 0,\enspace c\leq 0$，则$f\leq 0$
+			
+			又由$f\geq 0$，得证
+			
+		\end{colpf}
+		
+		注：当$g$为常数$k$时又称Gronwall不等式为Bellman不等式
+		
+		\newpage
+		
+		\begin{colpf}[Gronwall不等式的推广]
+			
+			假设函数$f(x),g(x),h(x)\in \mathbb{C}^0[a,b]$，$g(x)\geq 0$，若$\displaystyle f(x)\leq h(x)+\int_{a}^{x}g(s)f(s)ds$，
+			则$\displaystyle f(x)\leq h(x)+e^{\int_{a}^{x}g(s)ds}\int_{a}^{x}h(s)g(s)e^{-\int_{a}^{s}g(t)dt}ds$，特别地，若$h(x)$单调递增
+			，可以进一步得到$\displaystyle f(x)\leq h(x)e^{\int_{a}^{x}g(s)ds}$
+			
+			\pfp
+			
+			设$\Phi(x)=\displaystyle\int_{a}^{x}g(s)f(s)ds$，则$\Phi'(x)=g(x)f(x)\leq g(x)(h(x)+\Phi(x))$。
+			
+			整理得$\Phi'(x)-g(x)\Phi(x)\leq h(x)g(x)$，考虑$\mu\Phi'(x)-\mu g(x)\Phi(x)$是否为某个函数的导数。解得$\displaystyle \mu=e^{-\int_{a}^{x}g(s)ds}$在这个不等式两端乘以$\displaystyle e^{-\int_{a}^{x}g(s)ds}$并积分，得到
+			
+			$\displaystyle e^{-\int_{a}^{x}g(s)ds}\Phi(x)-e^{-\int_{a}^{a}g(s)ds}\Phi(a)\leq\int_{a}^{x}h(s)g(s)e^{-\int_{a}^{s}g(t)dt}ds$
+			
+			由$\Phi(a)=0$，有$\displaystyle \Phi(x)\leq e^{\int_{a}^{x}g(s)ds}\int_{a}^{x}h(s)g(s)e^{-\int_{a}^{s}g(t)dt}ds$
+			
+			于是$f(x)\leq\displaystyle h(x)+\Phi(x)\leq h(x)+e^{\int_{a}^{x}g(s)ds}\int_{a}^{x}h(s)g(s)e^{-\int_{a}^{s}g(t)dt}ds$
+			
+		\end{colpf}
+		
+		接下来考虑函数族的一致收敛问题
+		
+		\begin{definition}[一致有界]
+			设$\Lambda$是一个无限集合，集合$I\subseteq \mathbb{R}$，称定义在$I$上的函数族$\displaystyle\{f_\alpha\}_{\alpha\in A}$在$I$上是一致有界的，
+			若存在一个常数$M\geq 0$，使得$\bigl|f_\alpha(x)\bigr|\leq M,\enspace \forall\alpha\in A,\forall x\in I$
+		\end{definition}
+		
+		\begin{definition}[等度连续]
+			设$\Lambda$为一个无限集合，集合$I\subseteq\mathbb{R}$，称定义在$I$上的函数族$\displaystyle\{f_\alpha\}_{\alpha\in A}$在$I$上是等度连续的，若$\displaystyle\forall x,y\in I,|x-y|<\delta,\forall\alpha,\text{有}\bigl|f_\alpha(x)-f_\alpha(y)\bigr|<\epsilon$
+		\end{definition}
+		
+		\begin{remark}
+			函数等度连续的含义就是这族函数的连续程度差不多。
+		\end{remark}
+		
+		下面给出Ascoli-Arzelà引理及其证明，为了给出证明，我们需要两个引理：
+		
+		\begin{lempf}
+			
+			设$\Lambda$为可数集，若函数列$\displaystyle\{f_\alpha\}_{\alpha\in A}$在集合$E\in\mathbb{R}$上是一致有界，
+			则对任意可数点列$\{x_m\}\subset E$，存在该函数列的一个子序列$\{f_{\alpha_k}\}$使得数列$f_{\alpha_k}(x_m)$收敛
+			
+			\pfp
+			
+			显然数列$\{f_\alpha(x_1)\}_{\alpha\in\Lambda}$有界，由Weierstrass-Balzano引理，该数列存在一个收敛的子数列，记作
+			$f_{11}(x_1),f_{12}(x_1),...,f_{1n}(x_1),...$
+			
+			现在考虑数列$f_{11}(x_2),f_{12}(x_2),...,f_{1n}(x_2),...$，由条件
+			它也是有界数列，再次由Weierstrass-Balzano引理，该数列存在一个收敛的子数列，记作$f_{21}(x_2),f_{22}(x_2),...,f_{2n}(x_2),...$
+			，于是
+			
+			$f_{21}(x_1),f_{22}(x_1),...,f_{2n}(x_1),...$，$f_{21}(x_2),f_{22}(x_2),...,f_{2n}(x_2),...$都收敛，
+			
+			继续如上取子列操作，最后得到$f_{k1}(x_j),f_{k2}(x_j),...,f_{kn}(x_j),...$对于$1\leq j\leq k$均收敛。现在依照
+			对角线法选择子序列$f_{11},f_{22},...,f_{kk},...$，它在每个$x_m$均收敛。
+			
+		\end{lempf}
+		
+		\begin{lempf}
+			
+			设函数列$\{f_n\}$在紧集$E\subseteq\mathbb{R}$上等度连续，且存在$E$的一个稠密子集$E_0$使得$\{f_n\}$在该子集上收敛，则
+			$\{f_n\}$在$E$上一致收敛。
+			
+			\pfp
+			
+			由Cauchy收敛原理，只需证明下面结论：$\forall\epsilon>0,\exists N>0,s.t.\forall n,m>N,x\in E,\text{有}\bigl|f_n(x)-f_m(x)\bigr|<\epsilon$
+			
+			由$\{f_n\}$等度连续，$\exists \delta>0$，s.t.只要$x,x'\in E,|x-x'|<\delta$，则$\forall n,\displaystyle\bigl|f_n(x)-f_n(x')\bigr|<\frac{\epsilon}{9}$
+			
+			考虑$B_\delta(x)=\{y\in\mathbb{R}||y-x|<\delta\}$，由于$\displaystyle\bigcup\limits_{x\in E}B_\delta(x)$是$E$的一个
+			开覆盖，且$E$为紧集，则此开覆盖存在有限子覆盖$\displaystyle B_\delta(x_j),j=1,2,...,k_0,\enspace s.t.E\subseteq\bigcup\limits_{j=1}^{k_0}B_\delta(x_j)$
+			
+			又由$E_0$在$E$中稠密，对于每一个$B_\delta(x_j)$，存在一个$y_j\in E_0,s.t.y_j\in B_\delta(x_j)$。由$f_n$在$E_0$上收敛，对每个
+			$y_j\in E_0$，$f_n(y_j)$收敛，又由$1\leq j\leq k_0$（$j$有限），$\exists N$使得只要$n,m>N$，就有$\displaystyle\bigl|f_n(y_j)-f_m(y_j)\bigr|<\frac{\epsilon}{9},\enspace 1\leq j\leq k_0$
+			
+			于是只要$n,m>N$，就有
+			
+			$\displaystyle\bigl|f_n(x_j)-f_m(x_j)\bigr|\leq\bigl|f_n(x_j)-f_n(y_j)\bigr|+\bigl|f_n(y_j)-f_m(y_j)\bigr|+\bigl|f_m(y_j)-f_m(x_j)\bigr|<\frac{\epsilon}{3}$
+			
+			由于$\forall x\in E,\exists j\in \{1,2,...,k_0\},s.t.x\in B_\delta(x_j)$，有
+			
+			$\displaystyle\bigl|f_n(x)-f_m(x)\bigr|\leq\bigl|f_n(x)-f_n(x_j)\bigr|+\bigl|f_m(x)-f_m(x_j)\bigr|+\bigl|f_n(x_j)-f_m(x_j)\bigr|<\epsilon$
+						
+		\end{lempf}
+		
+		\begin{thmpf}[Ascoli-Arzalà引理]
+			
+			设$\Lambda$是一个可数集，若函数列$\{f_\alpha\}_{\alpha\in\Lambda}$在区间$[a,b]$上一致有界且等度连续，则一定存在该函数列的一个在$[a,b]$上一致收敛的子序列$\{f_{\alpha_k}\}$
+			
+			\pfp
+			
+			由于$[a,b]$是$\mathbb{R}$上的紧区间，且$\mathbb{Q}\cap[a,b]$在$[a,b]$上稠密，由第一个引理可知存在$\{f_\alpha\}_{\alpha\in\Lambda}$的一个在$\mathbb{Q}\cap[a,b]$上收敛的子序列，再使用第二个引理，该子序列在$[a,b]$上一致收敛。
+			
+		\end{thmpf}
+		
+		\begin{remark}
+			在Ascoli-Arzalà引理中，闭区间$[a,b]$可以改为开区间$(a,b)$
+		\end{remark}
+		
+		
+		
+		
+		
+		
+	\section{解的存在性和唯一性：Picard定理与Osgood定理}
+		
+		\begin{definition}[Lipschitz条件]
+			
+			称函数$f(x,y)$在区域$G$上对$y$满足Lipschitz条件，若存在常数$L$，使得$\forall (x,y_1),(x,y_2)\in G$，有
+			$|f(x,y_1)-f(x,y_2)|\leq L|y_1-y_2|$
+			
+		\end{definition}
+		
+		\begin{remark}
+			若函数$f(x,y)$在闭区域$D$上对$y$有连续的偏导数，则$f(x,y)$对$y$满足Lipschitz条件
+		\end{remark}
+		
+		\begin{thmpf}[Picard定理]
+			假设函数$f(x,y)$在闭区域$D$上连续且对$y$满足Lipschitz条件，则微分方程初值问题：
+			
+			$
+			\begin{dcases}
+				\frac{dy}{dx}=f(x,y)&f\text{在矩形闭区域}D:|x-x_0|\leq a,\enspace |y-y_0|\leq b\text{连续}\\
+				y(x_0)=y_0
+			\end{dcases}
+			$
+			
+			的解在区间$|x-x_0|\leq h$上存在且唯一，其中$\displaystyle h=\min\left\{a,\frac{b}{M}\right\}$，这里$M=\max\limits_{(x,y)\in D}|f(x,y)|$
+			
+			\pfp
+			
+			分为存在性和唯一性证明。
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 存在性：
+					
+					我们使用Picard逐次逼近（Picard迭代法）来证明解的存在性。分为以下几步：
+					
+					\begin{itemize}[label=\textbullet , leftmargin=*]
+						
+						\item 转化问题。定理中的Cauchy问题与积分方程$\displaystyle y(x)=y_0+\int_{x_0}^{x}f(s,y(s))ds$等价:
+						
+						若$y=\phi(x)$是Cauchy问题的解，那么对$\displaystyle \frac{dy}{dx}=f(x,y)$两端积分得$\displaystyle \phi(x)=y_0+\int_{x_0}^{x}f(s,\phi(s))ds$。
+						
+						若$y=\phi(x)$满足$\displaystyle y(x)=y_0+\int_{x_0}^{x}f(s,y(s))ds$，则$\phi(x_0)=y_0$，且方程两端求导得到
+						$\phi'(x)=f(x,\phi(x))$
+						
+						\item 构造Picard序列。
+						
+						令$y_0(x)=y_0$，定义$\displaystyle y_1(x)=y_0+\int_{x_0}^{x}f(s,y_0(s))ds,\enspace |x-x_0|\leq h$
+						
+						于是当$|x-x_0|\leq h$时，有$|y_1(x)-y_0|\leq b$，即$\{(x,y_1(x))||x-x_0|\leq h\}\subset D$
+						
+						然后定义$y_2(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,y_1(s))ds,\enspace |x-x_0|\leq h$，
+						
+						当$|x-x_0|\leq h$时，有
+						$\displaystyle|y_2(x)-y_0|\leq\bigl|\int_{x_0}^{x}f(s,y_1(s))ds\bigr|\leq M|x-x_0|\leq b$
+						
+						于是$\{(x,y_2(x))||x-x_0|\leq h\}\subset D$
+						
+						进而定义$y_3(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,y_2(s))ds,\enspace |x-x_0|\leq h$
+						
+						一般地，定义$y_n(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,y_{n-1}(s))ds,\enspace |x-x_0|\leq h$
+						
+						这样定义出来的一个连续函数序列$\{y_n(x)\}$称为Picard序列，可以归纳地证明：当$|x-x_0|\leq h$时，
+						$|y_n(x)-y_0|\leq b,\enspace \forall n\in \mathbb{N}^*$
+						
+						\item 证明解的存在性：只需证明Picard序列$\{y_n(x)\}$在区间$|x-x_0|\leq h$上一致收敛到第一步中与初值问题等价的方程
+						$\displaystyle y(x)=y_0+\int_{x_0}^{x}f(s,y(s))ds$的解即可。由
+						
+						$|y_1(x)-y_0(x)|=\displaystyle\left|\int_{x_0}^{x}f(s,y_0(s))ds \right|\leq M|x-x_0|$
+						
+						$|y_2(x)-y_1(x)|=\displaystyle\left|\int_{x_0}^{x}f(s,y_1(s))ds-\int_{x_0}^{x}f(s,y_0(s))ds \right|\leq 
+						L\left| \int_{x_0}^{x}|y_1(s)-y_0(s)|ds\right|=\frac{LM}{2}|x-x_0|^2$
+						
+						使用数学归纳法得$|y_n(x)-y_{n-1}(x)|\leq\displaystyle\frac{M}{L}\frac{L^n}{n!}|x-x_0|^n$
+						
+						又由于级数$Mh+\displaystyle\frac{ML}{2!}h^2+...+\frac{ML^{n-1}}{n!}h^n+...$收敛，则
+						$y_n(x)=(y_n(x)-y_{n-1}(x))+...+(y_1(x)-y_0(x))+y_0(x)$在区间$|x-x_0|\leq h$上一致收敛，设其收敛到$\phi(x)$，
+						由$y_n(x)$连续，$\phi(x)$也在区间$|x-x_0|\leq h$上连续。
+						
+						接下来在$y_n(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,y_{n-1}(s))ds,\enspace |x-x_0|\leq h$两侧令$n\to\infty$得
+						
+						$\phi(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,\phi(s))ds,\enspace |x-x_0|\leq h$
+						
+						
+						
+					\end{itemize}
+					
+				\item 唯一性：
+					
+					假设$y=\phi(x)$与$y=\psi(x)$均为上述Cauchy问题在区间$|x-x_0|\leq h$的连续解，则
+					
+					$\phi(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,\phi(s))ds,\enspace \psi(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,\psi(s))ds$
+					，相减得
+					
+					$|\phi(x)-\psi(x)|=\left|\displaystyle\int_{x_0}^{x}f(s,\phi(s))-f(s,\psi(s))ds\right|\leq L\left|\int_{x_0}^{x}|\phi(x)-\psi(x)|ds\right|$
+					
+					令$\Phi(x)=\displaystyle\int_{x_0}^{x}|\phi(s)-\psi(s)|ds$，则$\Phi(x)\geq 0\text{当}, x\geq x_0$；
+					$\Phi(x)\leq 0\text{当} x\leq x_0$
+					
+					当$x\geq x_0$时，由$\Phi'(x)\leq L\Phi(x)$，两边积分得到$\Phi(x)\leq L\displaystyle\int_{x_0}^{x}\Phi(s)ds$
+					，然后使用\nameref{lemma:Gronwall不等式}得$\Phi(x)\leq 0$，于是$\Phi(x)\equiv 0$由此$\phi(x)=\psi(x)$
+					
+					同理对$x\leq 0$时也有$\phi(x)=\psi(x)$，于是解唯一
+					
+			\end{itemize}
+			
+		\end{thmpf}
+		
+		\begin{remark}
+			
+			
+			可以看到对Picard序列$\{y_n(x)\}$有$\lim\limits_{n\to\infty}y_n(x)=\phi(x)$。事实上由上面的Picard迭代法，我们还能估计出其收敛速度：
+			
+		\end{remark}
+		
+		\begin{lempf}
+			
+			对Cauchy问题
+			
+			$
+			\begin{dcases}
+				\frac{dy}{dx}=f(x,y)&f\text{在矩形闭区域}D:|x-x_0|\leq a,\enspace |y-y_0|\leq b\text{连续}\\
+				y(x_0)=y_0
+			\end{dcases}
+			$
+			
+			当$|x-x_0|\leq h$时，有$|y_n(x)-\phi(x)|\displaystyle\leq\frac{ML^n}{(n+1)!}|x-x_0|^{n+1}$
+			
+			\pfp
+			
+			使用数学归纳法：
+			
+			对$n=0$有$|y_0(x)-\phi(x)|=\displaystyle\left|\int_{x_0}^{x}f(s,\phi(s))ds\right|\leq M|x-x_0|$
+			
+			假设估计式对$n=m$成立，即$|y_m(x)-\phi(x)|\displaystyle\leq\frac{ML^m}{(m+1)!}|x-x_0|^{m+1}$
+			
+			对$n=m+1$有：$\displaystyle|y_{m+1}(x)-\phi(x)|=\left|\int_{x_0}^{x} (f(s,y_m(s))-f(s,\phi(s)))ds\right|$
+			
+			由于$f(x,y)$关于$y$满足Lipschitz条件，因此$\displaystyle|y_{m+1}(x)-\phi(x)|\leq\left|\int_{x_0}^{x}L|y_m(s)-\phi(s)|\right|$
+			
+			$\leq L\displaystyle\frac{ML^m}{(m+1)!}\left|\int_{x_0}^{x} |s-x_0|^{m+1} ds \right|=\frac{ML^{m+1}}{(m+2)!}|x-x_0|^{m+2}$
+			
+		\end{lempf}
+		
+		\begin{remark}
+			
+			Picard序列其实和Taylor级数在某些情况下相等，这里的条件需要学习复变函数的相关概念之后再回来看。不过目前我们根据Picard序列的生成方式（积分）来看，以及上述的收敛速度估计，我们可以初步建立起一些感觉。
+			
+		\end{remark}
+		
+		\begin{example}[去除Lipschitz条件不能保证初值问题解的唯一性]
+			
+			初值问题$\displaystyle\frac{dy}{dx}=y^{\frac{1}{3}},\enspace y(0)=0$有两个解：
+			
+			$y_1(x)\equiv 0,\enspace y_2(x)=
+			\begin{dcases}
+				0,&x\leq 0\\
+				\bigl(\frac{2}{3}x\bigr)^{\frac{3}{2}},&x\geq 0
+			\end{dcases}$
+			
+		\end{example}
+		
+		\begin{example}[去除Lipschitz条件不能保证Picard序列收敛]
+			
+			考虑初值问题
+			$\begin{dcases}
+				y'=f(x,y)\\
+				y(0)=0
+			\end{dcases}$
+			，其中
+			
+			$f(x,y)=
+			\begin{dcases}
+				0,&x=0,-\infty<y<+\infty\\
+				2x,&0<x\leq 1,-\infty<y<0\\
+				2x-\frac{4y}{x},&0<x\leq 1,0\leq y<x^2\\
+				-2x,&0<x\leq 1,x^2\leq y <+\infty
+			\end{dcases}
+			$
+			\includegraphics[height=3cm]{3.1.png}
+			\includegraphics[height=3cm]{3.2.png}
+			
+			由于$\displaystyle\frac{d}{dy}f(x,y)=-\frac{4}{x},\enspace 0<x\leq 1,0\leq y<x^2$
+			$f(x,y)$在$0\leq x\leq 1,\enspace -\infty<y<\infty$上连续但对$y$不满足Lipschitz条件，取$y_0(x)\equiv 0$
+			，则Picard序列$\{y_n(x)\}$为$y_0(x)\equiv 0,\enspace y_n(x)=(-1)^{n+1}x^2,n=1,2,...$显然不收敛。
+			
+			此外可以验证$\displaystyle y=\frac{1}{3}x^2$是该初值问题的解。我们将在之后的例子中说明该初值问题的解唯一。
+			
+			此函数的图像如上：
+			
+			
+		\end{example}
+		
+		\begin{example}[使用Picard定理分析不能使用初等积分法求解的初值问题]
+			
+			初值问题
+			
+			$
+			\begin{dcases}
+				y'=x^2+y^2\\
+				y(x_0)=y_0
+			\end{dcases}
+			$
+			
+			的解存在且唯一：
+			
+			由于$\displaystyle\frac{\partial}{\partial y}(x^2+y^2)=2y$，$f(x,y)=x^2+y^2$满足Lipschitz条件。于是由Picard定理，
+			对任意初值点$(x_0,y_0)$，微分方程$y'=x^2+y^2$的解存在且唯一。
+			
+			注：这是\nameref{definition:Riccati方程}
+			
+			借着这个例子，我们还可以介绍如何利用线素场来建立对方程的直觉。
+			
+			我们需要画出$y'$的等值线，然后根据一些特殊的点画出线素，然后使用近似的曲线族描绘方程的解空间。
+			
+			\includegraphics[height = 5cm]{3.5.png}
+			
+		\end{example}
+		
+		接下来介绍一个比Picard定理条件弱一些的结论。
+		
+		\begin{definition}[Osgood条件]
+			
+			设函数$f(x,y)$在区域$G$内连续，
+			
+			若对任意$(x,y_1),(x,y_2)\in G$有$|f(x,y_1)-f(x,y_2)|\leq F(|y_1-y_2|)$，
+			
+			其中
+			$F(r)>0$是$r(r>0)$的连续函数，且$\displaystyle\int_{0}^{\epsilon}\frac{1}{F(r)}dr=+\infty,\enspace \forall \epsilon>0$
+			
+			则称$f(x,y)$对$y$满足Osgood条件
+			
+		\end{definition}
+		
+		\begin{remark}
+			
+			显然函数$f(x,y)$若满足Lipschitz条件，则满足Osgood条件,取$F(r)=Lr$即可
+			
+		\end{remark}
+		
+		\begin{thmpf}[Osgood定理]
+		
+			设函数$f(x,y)$在闭区域$D$内对$y$满足Osgood条件，则$\forall(x_0,y_0)\in D$，初值问题
+			
+			$
+			\begin{dcases}
+				\frac{dy}{dx}=f(x,y)&f\text{在矩形闭区域}D:|x-x_0|\leq a,\enspace |y-y_0|\leq b\text{连续}\\
+				y(x_0)=y_0
+			\end{dcases}
+			$
+			
+			的解存在且唯一
+			
+			\pfp
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 存在性由下一节的Peano定理保证（记得加跳转链接）
+				\item 唯一性：假设存在$(x_0,y_0)\in D$使得上述Cauchy问题有两个解$y=\phi_1(x),y=\phi_2(x)$且$\exists x_1\neq x_0$使得
+				$\phi_1(x_1)>\phi_2(x_1)$。不妨设$x_1>x_0$令
+				$\overline{x}=\max\limits_{x\in[x_0,x_1]}\{x|\phi_1(x)=\phi_2(x)\}$
+				
+				则$\overline{x}\in[x_0.x_1)$，且$\phi_1(\overline{x})=\phi_2(\overline{x}),\enspace \phi_1(x)>\phi_2(x),\forall x \in (\overline{x},x_1]$
+				
+				定义$r(x)=\phi_1(x)-\phi_2(x)$，则当$x \in (\overline{x},x_1)$时，$r(x)>0$，
+				
+				且由Osgood条件，存在$F$使得
+				
+				$r'(x)=f(x,\phi_1(x))-f(x,\phi_2(x))\leq F(|\phi_1(x)-\phi_2(x)|)=F(r(x))$
+				于是$\displaystyle\frac{r'(x)}{F(r(x))}\leq 1$
+				
+				则$\displaystyle\frac{1}{F(r)}dr\leq dx$，因此$\displaystyle\int_{0}^{r_1}\frac{1}{F(r)}dr\leq x-\overline{x}$，其中
+				$r_1=r(x_1)>0$，这与Osgood条件矛盾。故解唯一
+				
+			\end{itemize}
+			
+		\end{thmpf}
+		
+		\begin{example}
+			
+			研究微分方程$\displaystyle\frac{dy}{dx}=\begin{cases}0&y=0\\y\ln|y|&y\neq 0\end{cases}$的解的唯一性
+			
+			当$y\neq 0$时，$\displaystyle\frac{d}{dy}(y\ln|y|)=\ln |y|+1$，取初值$y(x_0)=y_0\neq 0$的闭邻域，此时$\ln |y|+1$有界，满足Lipschitz条件，由Picard定理，解存在且唯一。
+			
+			当$y=0$时，该方程显然有解$y\equiv 0$，于是解存在。但在$y=0$附近偏导数无界，不满足Lipschitz条件。由于$\forall \epsilon>0$有$\displaystyle \int_{0}^{\epsilon}\frac{1}{y\ln|y|}dy=+\infty$
+			，满足Osgood条件，则由Osgood定理，初值$y(x_0)=y_0=0$的解唯一。
+			
+		\end{example}
+		
+		\begin{example}
+			
+			设连续函数$f(x,y)$关于$y$递减，证明Cauchy问题
+			
+			$\begin{dcases}
+				y'=f(x,y)\\
+				y(0)=0
+			\end{dcases}$
+			
+			在$x\geq 0$时的解唯一。（存在性由下一节的Peano定理保证）
+			
+			\begin{pf}
+				
+				假设$y=\phi_1(x)$和$y=\phi_2(x)$是上述Cauchy问题的两个解,且存在$x_1>x_0$使得$\phi_1(x_1)>\phi_2(x_1)$
+				
+				与Osgood定理的证明类似，令$\overline{x}=\displaystyle\max\limits_{x\in[x_0,x_1]}\{x|\phi_1(x)=\phi_2(x)\}$，
+				
+				则$\phi_1(\overline{x})=\phi_2(\overline{x})$且$\phi_1(x)>\phi_2(x),\forall x\in(\overline{x},x_1]$
+				
+				由Lagrange中值定理，$\exists \xi\in(\overline{x},x_1),s.t.\enspace\phi_1'(\xi)>\phi_2'(\xi)$
+				
+				由于$\phi_1(x),\phi_2(x)$都为方程的解，因此$\phi_1'(\xi)=f(\xi,\phi_1(\xi)),\enspace \phi_1'(\xi)=f(\xi,\phi_1(\xi))$，
+				
+				再利用$\phi_1(\xi)>\phi_2(\xi)$以及$f$关于$y$递减，有
+				$\phi_1'(x)=f(\xi,\phi_1(\xi))\leq f(\xi,\phi_2(\xi))=\phi_2'(\xi)$
+				
+				矛盾，于是解在$x\geq 0$时唯一
+				
+			\end{pf}
+			
+		\end{example}
+		
+	\section{解的存在性和唯一性：Peano定理}
+		
+		当微分方程$y'=f(x,y)$中的函数$f(x,y)$对$y$不满足Lipschitz条件时，一般来说不能保证初值问题
+		
+		$\begin{dcases}
+			y'=f(x,y)\\
+			y(0)=0
+		\end{dcases}$
+		
+		的解的存在性和唯一性。但当$f(x,y)$连续时，可以证明上述初值问题的解存在，这就是Peano定理：
+		
+		\begin{thmpf}[Peano定理]
+			
+			假设函数$f(x,y)$在闭区域$D:|x-x_0|\leq a,|y-y_0|\leq b$上连续，则Cauchy问题
+			
+			$\begin{dcases}
+				y'=f(x,y)\\
+				y(x_0)=y_0
+			\end{dcases}$
+			
+			在区间$|x-x_0|\leq h$上至少有一个解，其中$\displaystyle h=\min\{a,\frac{b}{M}\},M=\max\limits_{(x,y)\in D}|f(x,y)|$
+			
+			\pfp
+			
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 构造Euler折线：
+					
+					由\nameref{theorem:Picard定理}的证明，上述Cauchy问题等价于积分方程
+					
+					$y(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,y(s))ds,\enspace |x-x_0|\leq h$
+					
+					我们只考虑积分方程在$0<x-x_0\leq h$上的解（称为\textbf{右侧解}）的存在性，而对于在$-h\leq x=x_0\leq 0$上的
+					解（称为\textbf{左侧解}）可以类似处理。
+					
+					对$\forall n\in\mathbb{N}^+$，在区间$[x_0,x_0+h]$中插入$n-1$个分点，将其分为$n$等份：
+					
+					$x_0<x_1<x_2<...<x_n=x_0+h$
+					
+					在小区间$[x_0,x_1]$上做小线段$l_1:y=y_0+f(x_0,y_0)(x-x_0),x_1\leq x\leq x_1$
+					
+					记$y_1=y_0+f(x_0,y_0)(x_1-x_0)$，
+					
+					然后在小区间$[x_1,x_2]$上做小线段$l_2:y=y_1+f(x_1,y_1)(x-x_1),x_1\leq x\leq x_2$
+					
+					记$y_2=y_1+f(x_1,y_1)(x_2-x_1)$，继续在小区间$[x_2,x_3]$上做小线段$l_3$，依次下去，可以在$[x_0,x_0+h]$上作出
+					一条折线$\displaystyle E_n=\bigcup\limits_{s=1}^{n}l_s$，设$y=y_n(x)$为其函数表达式
+					
+					对于$\forall x\in(x_0,x_0+h]$，存在整数$j(0\leq j\leq x_{j+1}),s.t.\enspace x_j<x\leq x_{j+1}$
+					
+					于是$y_n(x)=y_0+\displaystyle\sum\limits_{k=0}^{j-1}f(x_k,y_k)(x_{k+1}-x_k)+f(x_j,y_j)(x-x_j)$
+					
+				\item 证明折线估计与积分方程的解的一致性
+					
+					下面在区间$(x_0,x_0+h]$上估计误差$\displaystyle\left|y_n(x)-y_0-\int_{x_0}^{x}f(s,y_n(s))ds \right|$
+					
+					对于$\displaystyle x\in(x_0,x_0+h],\enspace \exists! j(0\leq j\leq n-1),s.t.\enspace x_0+\frac{j}{n}h=x_j<x\leq x_{j+1}=x_0+\frac{j+1}{n}h$
+					
+					由于$f(x_i,y_i)(x_{i+1}-x_i)=\int_{x_i}^{x_{i+1}}f(x_i,y_i)dx$，有
+					
+					$\displaystyle\left|y_n(x)-y_0-\int_{x_0}^{x}f(s,y_n(s))ds \right|\leq$
+					
+					$\sum\limits_{k=0}^{j-1}\int_{x_k}^{x_{k+1}}|f(x_k,y_k)-f(s,y_n(s))|ds+\int_{x_j}^{x}|f(x_j,y_j)-f(s,y_n(s))|ds$
+					
+					由折线$E_n$的构造可知，当$x_i\leq x\leq x_{i_1}$时，$|x-x_i|\leq \displaystyle \frac{h}{n},|y_n(x)-y_i|\leq M|x-x_i|\leq \frac{Mh}{n}$
+					
+					由于$f(x,y)$在闭区域$D$上是连续的，因此
+					
+					$\forall\epsilon>0,\exists N=N(\epsilon)>0,s.t.\enspace 
+					\displaystyle|f(x_i,y_i)-f(x,y_n(x))|<\frac{\epsilon}{h},\enspace x_i\leq x\leq x_{i+1}$
+					
+					于是$\displaystyle|y_n(x)-y_0-\int_{x_0}^{x}f(s,y_n(s))ds|<\epsilon$
+					
+				\item 接下来证明序列$\{y_n\}$有一个子序列一致收敛到如上积分方程的解，于是由\nameref{theorem:Ascoli-Arzalà引理}，只需证明以下两点：
+					
+					\begin{itemize}[label=\textbullet , leftmargin=*]
+						
+						\item 序列$\{y_n\}$一致有界：由序列$\{y_n\}$的构造知$|y_n(x)-y_0|\leq M|x-x_0|\leq b$
+						
+						\item 序列$\{y_n\}$等度连续：对$\forall s,t\in[x_0,x_0+h]$有$|y_n(s)-y_n(t)|\leq M|s-t|$
+						
+					\end{itemize}
+					
+					于是序列$\{y_n\}$至少有一个一致收敛的子序列$\{y_{n_j}(x)\}$，由上述讨论，
+					
+					$y_{n_j}(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,y_{n_j}(s))ds+\delta_{n_j}(x),\enspace x\in[x_0,x_0+h]$，其中$\delta_{n_j}$满足$\lim\limits_{j\to+\infty}\delta_{n_j}(x)\rightrightarrows 0$
+					
+					设$\phi(x)=\lim\limits_{j\to+\infty}y_{n_j}(x)$，然后对上式取极限得
+					$\phi(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,\phi(s))ds,\enspace x\in[x_0,x_0+h]$，即
+					$y=\phi(x)$是积分方程的右侧解。同理可证左侧解也存在。
+					
+					\item 注：我们的证明思路是，先构建一列折线，然后说明这列折线和积分曲线足够近，要是它有极限，这个极限直接满足积分方程。但是由于我们不知道随着n趋于无穷，折线之间是否也会足够近，所以我们还需要证明折线可以取出一个收敛的子列，这个子列具有和积分曲线足够近的性质，也有收敛的性质，既然收敛，我们就取其极限，这个极限就是解。而且这个解是$\mathbb{C}^1$连续的。
+					
+			\end{itemize}
+			
+		\end{thmpf}
+		
+		\begin{definition}[Euler折线和Euler序列]
+			
+			在上述证明中，我们称$E_n$为Euler折线，而称$\{y_n\}$为Euler序列。
+			
+			从线素场的角度，这是合理的，而且$n$越大，折线越接近真实解。
+			
+		\end{definition}
+		
+		\begin{example}[f不连续时Cauchy问题可以没有连续解]
+			
+			设函数
+			
+			$f(x,y)=\begin{dcases}
+				1,&1\leq|x+y|<+\infty\\
+				(-1)^n,&\frac{1}{n+1}\leq |x+y|<\frac{1}{n}(n=1,2,...)\\
+				0,&|x+y|=0
+			\end{dcases}$
+			
+			\includegraphics[height=3cm]{3.3.png}
+			\includegraphics[height=3cm]{3.4.png}
+			
+			可以验证
+			
+			$\begin{dcases}
+				y'=f(x,y)\\
+				y(0)=0
+			\end{dcases}$
+			
+			没有连续解：
+			
+			注意到$f$只与$|x+y|$有关，令$z=x+y$，且$f(x,z-x)=g(z)$，$u(x)=x+y(x)$，则$u\in\mathbb{C}^1$且
+			$u'=1+y'=1+g(u),\enspace u(0)=0$
+			
+			其中$g(z)=\begin{dcases}
+				1,&1\leq|z|<+\infty\\
+				(-1)^n,&\frac{1}{n+1}\leq |z|<\frac{1}{n}(n=1,2,...)\\
+				0,&z=0
+			\end{dcases}$
+			
+			取方程的积分形式$u(x)=\displaystyle\int_{0}^{x}(1+g(u(s)))ds$
+			
+			
+			由$g\in\{-1,0,1\}$得$u'=1+g(u)\geq 0$，且$u\neq 0$，
+			故$\exists x_1>0s.t.\enspace u(x_1)>0$
+			
+			由$\displaystyle\frac{1}{n}\to 0,\enspace \exists k,s.t.\enspace \frac{1}{2k-1}<u(x_1)$
+			假设$u$连续，由$\displaystyle u(0)=0<\frac{1}{2k}<u(x_1),\enspace \exists x_2\in(0,x_1),s.t.\enspace u(x_2)=\frac{1}{2k}$。
+			
+			考虑区间$[x_2.b)$，其中$b=\displaystyle\sup\{x\geq x_2|u(t)<\frac{1}{2k-1}\forall t\in[x_2,x]\}$
+			
+			对$t\in[x_2,b)$，有$\displaystyle\frac{1}{2k-1}>u(t)\geq u(x_2)=\frac{1}{2k}$，故$1+g(u(t))=0$
+			
+			从而$u(t)=u(x_2)+\displaystyle\int_{x_2}^{t}0ds=\frac{1}{2k}$
+			$u(b)=\displaystyle\frac{1}{2k}<\frac{1}{2k-1}$，
+			若$b<x_1$，由连续性则$t$稍大于$b$时仍有$\displaystyle\frac{1}{2k-1}>u(t)$，与$b$的极大性矛盾。
+			
+		\end{example}
+		
+		\begin{example}
+			
+			利用Peano定理证明隐函数定理：假设函数$F(x,y)$在平面上区域$G$内连续可微，且$\exists(x_0,y_0)\in G,s.t.\enspace F(x_0,y_0)=0,\enspace F_y'(x_0,y_0)\neq 0$，则存在常数$h>0$使得方程$F(x,y)=0$在区间$|x-x_0|\leq h$上有唯一解$y=\phi(x)$满足$\phi(x_0)=y_0$
+			
+			\begin{pf}
+				
+				由于$F(x,y)$在$G$上连续可微且$F_y'(x_0,y_0)\neq 0$，因此$\exists a,b>0$使得
+				
+				当
+				$(x,y)\in \{(x,y)||x-x_0|\leq a,|y-y_0|\leq b\}:=D\subset G$时，$f_y'(x,y)\neq 0$
+				
+				我们要找一个$y(x)$使得$F(x,y(x))\equiv 0$，则$F'=F_x'+F_y'\cdot y_x'=0$
+				
+				于是可以考虑初值问题
+				$\begin{dcases}
+					\frac{dy}{dx}=-\frac{F_x'(x,y)}{F_y'(x,y)}\\
+					y(x_0)=y_0
+				\end{dcases}$
+				
+				则由Peano定理，$\exists h>0$使得该初值问题在区间$|x-x_0|\leq h$上至少有一个解$y=\phi(x)$。
+				则$\displaystyle\frac{d}{dx}F(x,\phi(x))=0,\enspace F(x,\phi(x))\equiv 0,|x-x_0|\leq h$
+				
+				接下来证明解的唯一性，假设在区间$|x-x_0|\leq h$上有另一个解$y=\psi(x)$，则它满足
+				$F(x,\psi(x))\equiv 0,\psi(x_0)=y_0$
+				
+				于是$0=F(x,\phi(x))-F(x,\psi(x))=\displaystyle(\phi(x)-\psi(x))\int_{0}^{1}F_y'(x,t\phi(x)+(1-t)\psi(x))dt$
+				
+				由于$|\psi(x)-y_0|\leq b,|\phi(x)-y_0|\leq b$，有$\{(x,t\phi(x)+(1-t)\psi(x))||x-x_0|\leq h,0\leq t\leq 1\}\subset D$，由$F_y'(x_0,y_0)\neq 0$知$\phi(x)\equiv \psi(x)$
+				
+			\end{pf}
+			
+		\end{example}
+		
+	\section{解的延伸}
+		
+		我们知道上一节所得的解的存在性都是局部闭区间$|x-x_0|\leq h$上的，既然如此，就可以考虑将$y(x_0+h)=y_h$作为初值。
+		紧接着就得到$|x-(x_0+h)|\leq h_1 $上解的存在性，于是就可以将$y(x_0+h+h_1)=y_{h+h_1}$作为初值...这样下去，我们就得到延伸的解，但是解并不能无限延伸：
+		
+		\begin{example}
+			
+			考虑初值问题$\begin{dcases}y'=1+y^2\\y(0)=0\end{dcases}$，它有唯一解$y=tanx$，但其存在区间为$\displaystyle\bigl(-\frac{\pi}{2},\frac{\pi}{2}\bigr)$
+			
+		\end{example}
+		
+		\begin{thmpf}[解的延伸定理]
+			
+			考虑初值问题
+			
+			$\begin{dcases}y'=f(x,y)\\y(x_0)=y_0\end{dcases}$
+			
+			其中函数$f(x,y)$在区域$G$内连续，该Cauchy问题的任意解曲线$\Gamma$均可延伸到$G$的边界。
+			即对于$G$内的任意有界闭区域$G_1$及$(x_0,y_0)\in G_1$，该Cauchy问题的解曲线$\Gamma$可以延伸到$G\backslash G_1$
+			
+			\pfp
+			
+			考虑解的正向延伸（$x\geq x_0$时的延伸），设满足初始条件的解为$y=\phi(x)$，往证其作为上述Cauchy问题的解必可以
+			正向延伸到$G\backslash G_1$，其中$G_1\subset G$是包含点$(x_0,y_0)$的任意有界闭区域。
+			
+			记$M=\max\limits_{(x,y)\in G_1}|f(x,y)|+1<+\infty$，由于$G$是开集，
+			
+			$\exists \delta_0>0,s.t.\enspace \{(x,y)||x-a|\leq \delta_0,|y-b|\leq \delta_0,(a,b)\in G_1\}\subset G$
+			
+			现在在矩形闭区域$\{(x,y)||x-x_0|\leq\delta_0,|y-y_0|\leq\delta_0\}$上考虑题设初值问题，由Peano定理，该初值问题在$|x-x_0|\leq\delta_0'=\displaystyle\frac{\delta_0}{M}<\delta_0$上存在解$y=\phi(x)$，不妨令$x_0+\delta_0',\phi(x_0+\delta_0')\in G_1$，然后考虑初值问题
+			
+			$\begin{dcases}y'=f(x,y)\\y(x_0+\delta_0')=\phi(x_0+\delta_0')\end{dcases}$，在矩形闭区域
+			
+			$\{(x,y)\in G||x-(x_0+\delta_0')|\leq\delta_0,|y-\phi(x_0+\delta_0')|\leq \delta_0\}$上使用Peano定理可知，存在区间
+			$|x-(x_0+\delta_0')|\leq\delta_0'$上的解，这样解$y=\phi(x)$就向右延伸到区间$[x_0,x_0+2\delta_0']$上，重复这样的过程，只要$(x_0+n\delta_0',y(x_)+n\delta_0')\in G_1,\enspace y=\phi(x)$就可以向右延伸到区间$[x_0,x_0+(n+1)\delta_0']$上。
+			
+			由于$\lim\limits_{n\to\infty}n\delta_0'=+\infty$，必定$\exists n\in\mathbb{N}^+s.t.\enspace (x_0+n\delta_0',\phi(x_0+n\delta_0')\in G\backslash G_1$
+			
+		\end{thmpf}
+		
+		\begin{lempf}
+			
+			设函数$f(x,y)$在区域$G$上连续，对$y$满足局部Lipschitz条件，即$\forall(x,y)\in G$，存在以它为中心的一个矩形区域$Q\subset G,s.t.\enspace f(x,y)$在$Q$上对$y$满足Lipschitz条件，则对$\forall P_0=(x_0,y_0)\in G$，微分方程$y'=f(x.y)$存在唯一的过点$P_0$的积分曲线$\Gamma$，且$\Gamma$在$G$内可以延伸至边界。
+			
+			\pfp
+			
+			由\nameref{theorem:Picard定理}和\nameref{theorem:解的延伸定理}立刻得到
+			
+		\end{lempf}
+		
+		\begin{remark}
+			
+			在有界闭区域上满足局部Lipschitz条件等价于满足Lipschitz条件
+			
+			但在开区域上局部Lipschitz条件弱于Lipschitz条件
+			
+		\end{remark}
+		
+		\begin{example}[存在区间有限]
+			
+			证明：微分方程$y'=x^2+y^2$的每个解的存在区间均有界。
+			
+			由于$f(x,y)=x^2+y^2$对$y$有连续偏导数，它满足局部Lipschitz条件。由\nameref{theorem:Picard定理}，该方程的过定点$P_0$的解是存在且唯一的。又由\nameref{theorem:解的延伸定理}，其积分曲线延伸至无穷远。但是解的存在区间实际上有限：
+			
+			设$y=\phi(x)$是该方程满足初始条件$\phi(x_0)=y_0$的解，假设它在$[x_0,\beta)$上存在，往证$\beta<+\infty$
+			
+			不妨设$\beta>0$，此时存在$x_1>0,s.t.\enspace x_0<x_1<\beta$，由方程知
+			
+			$\phi'(x)=x^2+\phi^2(x)\geq x_1^2+\phi^2(x),\enspace x\in(x_1,\beta)$
+			
+			于是$\displaystyle\frac{d\phi(x)}{x_1^2+\phi^2(x)}\geq dx$，积分得$\displaystyle\frac{1}{x_1}\bigl(\arctan{\frac{\phi(x)}{x_1}}-\arctan{\frac{\phi(x_1)}{x_1}}\bigr)\geq x-x_1>0$
+			
+			于是$0\leq x-x_1\leq\displaystyle\frac{\pi}{x_1},\enspace x_1\leq x<\beta$，
+			
+			上式对$\forall x\in(x_1,\beta)$成立，而右端$\displaystyle\frac{\pi}{x_1}$与$x$无关，故$(x_1,\beta)\subseteq\displaystyle\bigl(x_1,x_1+\frac{\pi}{x_1}\bigr)$
+			
+			取上确界得$\beta\leq x_1+\displaystyle\frac{\pi}{x_1}<+\infty$
+			
+			同理可证左侧存在区间有限。
+			
+		\end{example}
+		
+		\begin{example}[存在区间无限]
+			
+			证明微分方程$y'=(x^2+y^2+1)\sin\pi y$的每个解都是单调的，并且存在区间为$(-\infty,+\infty)$
+			
+			设$f(x,y)=(x^2+y^2+1)\sin\pi y$，显然$f(x,y)$关于$y$是连续可微的，因此该方程过任意初值点$(x_0,y_0)$的解存在且唯一。
+			
+			注意到$f(x,n)=0,\forall n\in \mathbb{Z}$，于是$y\equiv 0$是该方程的解，由解的唯一性，只要$y_0=n$，则$y\equiv n$，且其他的解曲线与直线$y=n,n\in \mathbb{Z}$不相交
+			
+			对任意点$(x_0,y_0)\in\mathbb{R}^2$，若$y_0=n$，则过点$(x_0,y_0)$的解曲线就是直线$y=n$，它显然单调，且解的存在区间为$(-\infty,+\infty)$。
+			
+			否则，存在$n$使得$n<y_0<n+1$，于是此时过点$(x_0,y_0)$的解曲线$y=\phi(x)$一定满足$n<\phi(x)<n+1$，
+			
+			于是$f(x,\phi(x))=(x^2+\phi^2(x)+1)\sin\pi\phi(x)$定号，因此$\phi'(x)$定号，即$y=\phi(x)$是单调的，由于$n<\phi(x)<n+1$，因此解曲线$(x,\phi(x))\subset(-\infty,+\infty)\times(n,n+1):=D$。
+			
+			于是由\nameref{theorem:解的延伸定理}，解曲线$(x,,\phi(x))$一定可以延伸至$D$的边界，于是$y=\phi(x)$的存在区间为$(-\infty,+\infty)$
+			
+		\end{example}
+		
+		\begin{colpf}
+			
+			设$f(x,y)$在$(x,y)$全空间连续且对$y$满足局部Lipschitz条件，若$y=\phi(x)$有界，则积分曲线$y=\phi(x)$的存在区间为$(-\infty,+\infty)$
+			
+			\pfp
+			
+			由上面的引理，$\phi(x)$可延伸到全空间的边界，又由$|\phi(x)|$有界，所以$|x|\to+\infty$
+			
+		\end{colpf}
+		
+		\begin{thmpf}[wintner定理]
+			
+			考虑初值问题
+			
+			$\begin{dcases}y'=f(x,y)\\y(x_0)=y_0\end{dcases}$
+			
+			$f(x)$在全空间上连续且对$y$满足局部Lipschitz条件和$F(x,y)\leq L(y)$，其中$L(y)$在$y>0$时为正，且$\displaystyle\int_{\alpha}^{+\infty}\frac{dr}{L(r)}=\infty,\enspace \alpha>0$
+			则Cauchy问题的解$y=\phi(x)$在$x\in(-\infty,+\infty)$上存在。
+			
+			\pfp
+			
+			若$\phi(x)$有界，则由上述推论知$\phi(x)$的存在区间为$(-\infty,+\infty)$。
+			
+			不想证了之后补（）
+			
+		\end{thmpf}
+		
+	\section{比较定理}
+		
+		上一节虽然获得了解的延伸定理，并且一定程度上可以判定存在区间有限或无限，但精确的存在区间大小仍然没有一个固定的判据。我们因此需要估计解的存在区间。本节给出的定理提供了分析工具。
+		
+		\begin{thmpf}[第一比较定理]
+			
+			设函数$f(x,y)$和$F(x,y)$均在区域$G$内连续，且$f(x,y)<F(x,y),\enspace (x,y)\in G$
+			
+			又设函数$y=\phi(x)$和$y=\Phi(x)$在区间$(a,b)$上分别是初值问题
+			$y'=f(x,y),\enspace y(x_0)=y_0$和
+			$y'=F(x,y),\enspace y(x_0)=y_0$的解，其中$(x_0,y_0)\in G$，则
+			
+			$\begin{dcases}
+				\phi(x)<\Phi(x),& x_0<x<b\\
+				\phi(x)>\Phi(x),& a<x<x_0
+			\end{dcases}$
+			
+			\vspace{\baselineskip}
+			注：这个定理的几何意义是明显的：斜率小的曲线向右不可能从斜率大的曲线的下方穿越到上方。
+			
+			\pfp
+			
+			令$\psi(x)=\Phi(x)-\phi(x)$，
+			
+			则$\psi(x) $在$(a,b)$上连续可微，且
+			$\psi(x_0)=0,\enspace \psi'(x_0)=F(x_0,y_0)-f(x_0,y_0)>0$
+			
+			因此$\exists \delta>0,s.t.$
+			
+			$\begin{dcases}
+				\psi(x)>0,&x\in(x_0,x_0+\delta]\\
+				\phi(x)<0,&x\in[x_0-\delta,x_0)
+			\end{dcases}$
+			
+			假设$\phi(x)<\Phi(x),\enspace x_0<x<b$，若不然，则$\exists x_1>x_0,s.t.\enspace \Phi(x_1)\leq\phi(x_1)$，即$\psi(x)\leq 0$
+			
+			令$\alpha = \min\{x\in(x_0+\delta,b)|\psi(x)=0)\}$
+			又由$\psi(x)>0,\enspace x\in(x_0,x_0+\delta]$，
+			
+			有$\psi(\alpha)=0,\enspace \psi(x)>0,x\in(x_0,\alpha)$，
+			由此得到$\psi'(\alpha)\leq 0$，
+			
+			但由$f(x,y)<F(x,y),\enspace (x,y)\in G$，
+			有$\psi'(a)=F(\alpha,\Phi(\alpha))-f(\alpha,\phi(\alpha))>0$
+			，矛盾
+			
+		\end{thmpf}
+		
+		\begin{lempf}
+			
+			初值问题
+			
+			$\begin{dcases}
+				y'=A(x)|y|+B(x)+1\\
+				y(x_0)=y_0
+			\end{dcases}$
+			的解在区间$(a,b)$上存在且唯一，其中$A(x),B(x)$在$(a,b)$上是非负的连续函数。
+			
+			\pfp
+			
+			由于上述微分方程右端函数关于$y$满足局部Lipschitz条件，因此该初值问题的解$y=\phi(x)$是存在且唯一的，接下来证明它是大范围存在的。
+			
+			由于上述微分方程右端函数是正的，因此$\phi(x)$严格单调递增。由此可知$\phi(x)$在$(a,b)$上至多有一个零点。
+			
+			假如$\phi(x)$不变号，不妨设$\phi(x)\geq 0$，则$y=\phi(x)$满足微分方程$y'=A(x)y+B(x)+1$，这是线性微分方程，于是$\phi(x)$在$(a,b)$上存在。
+			
+			若$\exists x_1\in(a,b),s.t.\enspace \phi(x_1)=0$，则由$\phi(x)$的单调性可知
+			
+			$\phi'(x)=A(x)\phi(x)+B(x)+1,\phi(x_1)=0,x\in[x_1,b)$，以及
+			
+			$\phi'(x)=-A(x)\phi(x)+B(x)+1,\phi(x_1)=0,x\in(a,x_1]$，它们都是线性微分方程，于是$\phi(x)$在$(a,b)$上存在。
+			
+		\end{lempf}
+		
+		\begin{lemma}
+			
+			初值问题
+			
+			$\begin{dcases}
+				y'=-A(x)|y|-B(x)-1\\
+				y(x_0)=y_0
+			\end{dcases}$
+			的解$y=\psi(x)$在区间$(a,b)$上存在且唯一，其中$A(x),B(x)$在$(a,b)$上是非负的连续函数。
+			
+			注：证明和上述引理类似。
+			
+		\end{lemma}
+		
+		\begin{thmpf}
+			
+			考虑微分方程$y'=f(x,y)$，其中函数$f(x,y)$在条形区域
+			
+			$D:a<x<b,-\infty<y<+\infty$内连续，且满足$|f(x,y)|\leq A(x)|y|+B(x)$
+			
+			这里$A(x)\geq 0$和$B(x)\geq 0$在区间$(a,b)$上连续，则上述微分方程的每个解的
+			
+			存在区间均为$(a,b)$
+			
+			\pfp
+			
+			假设$y=\Phi(x)$是方程满足初始条件$y(x_0)=y_0$的解，$x_0\in (a,b)$，下证$\Phi(x)$的存在区间为$(a,b)$。
+			由定理条件，$-A(X)|y|-B(x)-1<f(x,y)<A(x)|y|+B(x)+1$，由比较定理，有
+			
+			$\begin{dcases}
+				\psi(x)<\Phi(x)<\phi(x),&x>x_0\\
+				\phi(x)<\Phi(x)<\psi(x),&x<x_0
+			\end{dcases}$
+			其中$\phi(x),\psi(x)$是上述两个引理中初值问题的解。于是由上述两个引理，它们的存在区间均为$(a,b)$，则$\Phi(x)$的存在区间也为$(a,b)$
+			
+		\end{thmpf}
+		
+		一般来说，由Peano定理得出的初值问题的解不唯一。
+		
+		\begin{definition}[最小解与最大解]
+			
+			若初值问题
+			
+			$\begin{dcases}
+				y'=f(x,y),\\
+				y(x_0)=y_0
+			\end{dcases}$
+			
+			在区间$|x-x_0|\leq a$上有两个解$\Phi(x)$和$\Psi(x)$，使得对该初值问题的任意解$y(x)$，有
+			$\Psi(x)\leq y(x) \leq \Phi(x),\enspace|x-x_0|\leq a$，则分别称$\Psi(x)$与$\Phi(x)$是该初值问题在区间$|x-x_0|\leq a$上的最小解与最大解
+			
+		\end{definition}
+		
+		显然最大解和最小解唯一，接下来证明存在性。
+		
+		\begin{thmpf}[最大解和最小解的存在性]
+			
+			存在正数$\tau,s.t.\enspace$在区间$|x-x_0|\leq \tau$上，初值问题
+			$\begin{dcases}
+				y'=f(x,y),\\
+				y(x_0)=y_0
+			\end{dcases}$
+			的最大解和最小解存在
+			
+			\pfp
+			\begin{itemize}[label=\textbullet , leftmargin=*]
+				
+				\item 考虑初值问题
+				
+				$\begin{dcases}
+					y'=f_n(x,y):=f(x,y)+\epsilon_n,\\
+					y(x_0)=y_0
+				\end{dcases}$
+				其中$\epsilon_n>0$且单调递减趋向于$0$。由Peano定理，其解在区间$|x-x_0|\leq h_n$上存在，其中
+				$h_n=\displaystyle\min\{a,\frac{b}{M_n}\},\enspace M_n=\max\limits_{(x,y)\in D}|f_n(x,y)|$
+				
+				由$\displaystyle\lim\limits_{n\to\infty}h_n=h=\min\{a,\frac{b}{\max\limits_{(x,y)\in D}|f(x,y)|}\}$，
+				$\exists 0<\tau<h,s.t.\enspace $初值问题
+				
+				$\begin{dcases}
+					y'=f(x,y),\\
+					y(x_0)=y_0
+				\end{dcases}$\textbf{（1）}
+				和
+				$\begin{dcases}
+					y'=f_n(x,y):=f(x,y)+\epsilon_n,\\
+					y(x_0)=y_0
+				\end{dcases}$\textbf{（2）}
+				的解均在区间$I:|x-x_0|\leq \tau$上存在。假设$y=\phi_n(x)$是初值问题（2）的解。
+				
+				\item 接下来证明序列$\{\phi_n(x)\}$有一个收敛到初值问题（1）的子序列。
+				
+				由（2），对$ x\in I$，有$|\phi_n(x)-y_0|\leq b,\enspace n\in \mathbb{N}^+$
+				，且对$x_1,x_2\in I$有
+				
+				$\displaystyle|\phi_n(x_1)-\phi_n(x_2)|\leq|\int_{x_1}^{x_2}(f(s,\phi_n(x))+\epsilon_n)ds|\leq(M+\epsilon_1)|x_2-x_1|$
+				
+				于是序列$\{\phi_n(x)\}$在有界闭区间$I$上是\nameref{definition:等度连续}且\nameref{definition:一致有界}的，于是由\nameref{theorem:Ascoli-Arzalà引理}知，存在一致收敛的子序列$\{\phi_{n_j}\},s.t.\enspace \lim\limits_{j\to +\infty}\phi_{n_j}(x)=\phi(x),\enspace x\in I$
+				
+				由初值问题（2），$\phi_{n_j}(x)=y_0+\displaystyle\int_{x_0}^{x}(f(s,\phi_{n_j}(x))+\epsilon_{n_j})ds$，令$j\to+\infty$，则
+				
+				$\phi(x)=y_0+\displaystyle\int_{x_0}^{x}f(s,\phi(s))ds$，即$\phi(x)$是初值问题（1）的解
+				
+				\item 接下来证明$y=\phi(x)$是初值问题（1）在区间$0\leq x-x_0\leq \tau$上的最大解和在区间$0\leq x-x_0\leq \tau$上的最小解，即对于初值问题（1）的任意解$y=y(x)$，有
+				
+				$\begin{dcases}
+					y(x)\leq \phi(x),&0\leq x-x_0\leq\tau\\
+					y(x)\geq \phi(x),&-\tau\leq x-x_0\leq 0
+				\end{dcases}$
+				（3）
+				
+				由$\epsilon_n>0$，由比较定理，
+				$\begin{dcases}
+					y(x)\leq \phi_n(x),&0\leq x-x_0\leq\tau\\
+					y(x)\geq \phi_n(x),&-\tau\leq x-x_0\leq 0
+				\end{dcases}$
+				取$n=n_j$，然后令$j\to+\infty$，得到（3）。
+				
+				对称地，将$\epsilon_n$变为$-\epsilon_n$，会得到其左侧最大解和右侧最小解$\psi(x)$，令
+				
+				$\Phi(x)=\begin{dcases}
+					\phi(x),&x\in[x_0,x_0+\tau]\\
+					\psi(x),&x\in[x_0-\tau,x_0)
+				\end{dcases}
+				,\enspace \Psi(x)=
+				\begin{dcases}
+					\psi(x),&x\in[x_0,x_0+\tau]\\
+					\phi(x),&x\in[x_0-\tau,x_0)
+				\end{dcases}$
+				
+				于是$\Phi(x),\Psi(x)$就是初值问题（1）在区间$I$上地最大解和最小解
+				
+				
+			\end{itemize}
+			
+		\end{thmpf}
+		
+		\begin{remark}
+			
+			初值问题（1）的解唯一的充要条件是它的最大解和最小解恒相等。
+			类似于解的延伸定理，可以将最大解和最小解从局部延拓到区域$G$的边界。
+			
+		\end{remark}
+		
+		\begin{definition}[Peano扫帚]
+			
+			对扇形闭区域$\{(x,y)|x_0\leq x\leq x_0+\tau,\Psi(x)\leq y\leq \Phi(x)\}$中的任意一点$(x_1,y_1)$，由解的延伸定理可以证明，一定存在过点$(x_0,y_0)$和$(x_1,y_1)$的解曲线，称这个扇形闭区域为Penao扫帚。
+			
+		\end{definition}
+		
+		\begin{thmpf}[第二比较定理]
+			
+			设函数$f(x,y),F(x,y)$都在区域$G$内连续，且$f(x,y)\leq F(x,y),\enspace (x,y)\in G$。又设函数$y=\phi(x),y=\Phi(x)$在区间$(a,b)$上分别是初值问题
+			
+			$E_1:\begin{dcases}
+				y'=f(x,y),\\
+				y(x_0)=y_0
+			\end{dcases}$
+			和
+			$E_2:\begin{dcases}
+				y'=F(x,y),\\
+				y(x_0)=y_0
+			\end{dcases},\enspace (x_0,y_0)\in G$
+			的解，且$y=\phi(x)$是初值问题$E_1$的右侧最小解和左侧最大解（或$y=\Phi(x)$是初值问题$E_2$的右侧最大解和左侧最小解），则
+			
+			$\begin{dcases}
+				\phi(x)\leq\Phi(x),&x_0\leq x<b\\
+				\phi(x)\geq\Phi(x),&a<x\leq x_0
+			\end{dcases}$
+			
+			\pfp
+			
+			假设$y=\phi(x)$是初值问题$E_1$的右侧最小解和左侧最大解，考虑初值问题
+			
+			$\begin{dcases}
+				y'=f(x,y)-\epsilon_n,\\
+				y(x_0)=y_0
+			\end{dcases}$
+			，其中$\epsilon_n>0$单调递减，由\nameref{theorem:最大解和最小解的存在性}的证明可知，存在该初值问题的解序列$\{\phi_n(x)\}$的一个子序列$\{\phi_{n_j}(x)\},s.t.\enspace \phi_{n_j}\rightrightarrows\phi(x)$。注意到$f(x,y)-\epsilon_n<F(x,y)$，由第一比较定理，$\phi_n(x)$满足
+			
+			$\begin{dcases}
+				\phi_n(x)<\Phi(x),&x>x_0\\
+				\phi_n(x)>\Phi(x),&x<x_0
+			\end{dcases}$
+			于是取$n=n_j$，然后令$j\to+\infty$即得结论。
+			
+		\end{thmpf}
+		
+		\begin{example}[对解的存在区间作估计]
+			
+			设初值问题
+			$\begin{dcases}
+				y'=x^2+(y+1)^2,\\
+				y(0)=0
+			\end{dcases}$（1）
+			
+			它的解向右侧可延伸的最大存在区间为$[0,\beta)$，证明：$\displaystyle\frac{\pi}{4}<\beta<1$
+			
+			\begin{pf}
+				
+				由\nameref{theorem:Picard定理}和\nameref{theorem:解的延伸定理}知，该初值问题的解存在且唯一，且可以延伸至任意包含原点的有界区域的边界。
+				
+				\begin{itemize}[label=\textbullet , leftmargin=*]
+					
+					\item 先利用第二比较定理证明$\displaystyle\frac{\pi}{4}\leq \beta\leq 1$
+					
+					当$|x|\leq 1$时，显然有$(y+1)^2\leq x^2+(y+1)^2\leq 1+(y+1)^2$。将上述初值问题（1）与下述两个初值问题比较：
+					
+					$E_1:\begin{dcases}
+						y'=(y+1)^2,\\
+						y(0)=0
+					\end{dcases}$
+					和
+				    $E_1:\begin{dcases}
+				    	y'=1+(y+1)^2,\\
+				    	y(0)=0
+				    \end{dcases}$
+				    由第二比较定理可知
+				    
+				    $\phi_1(x)\leq\phi(x)\leq\phi_2(x)$，其中$\phi(x)$是初值问题（1）的解，而$\phi_1(x)=\displaystyle\frac{1}{1-x}-1,\enspace \phi_2(x)=-1+\tan(x+\frac{\pi}{4})$分别是初值问题$E_1$和$E_2$的解，它们右侧的存在区间分别是$[0,1)$和$[0,\displaystyle\frac{\pi}{4})$，于是$\displaystyle\frac{\pi}{4}\leq \beta\leq 1$
+				    
+				    \item 证明上式的不等号严格：
+				    
+				    由初值问题（1）可知，$\phi'(x)=x^2+(1+\phi(x))^2>0$，因此$x=x(\phi)$存在，且单调递增，由\nameref{theorem:解的延伸定理}可知
+				    $\lim\limits_{x\to\beta-0}\phi(x)=+\infty$，于是$\beta=\displaystyle\int_{0}^{+\infty}\frac{d\phi}{x^2(\phi)+(1+\phi)^2}$
+				    
+				    于是$\displaystyle\int_{0}^{+\infty}\frac{d\phi}{1+(1+\phi)^2}<\beta<\int_{0}^{+\infty}\frac{d\phi}{(1+\phi)^2}$
+				    
+				    此不等式左侧为$\displaystyle\frac{\pi}{4}$，右侧为$1$，即$\displaystyle\frac{\pi}{4}<\beta<1$
+					
+				\end{itemize}
+				
+			\end{pf}
+			
+		\end{example}
+		
+	\section{奇解}
+		
+		\begin{definition}[奇解]
+			
+			考虑微分方程$F(x,y,y')=0$，设$\Gamma=\{(x,y)|y=\phi(x),x\in J\}$是它的一条解曲线。若对$\Gamma$上的任意点$Q$，在点$Q$的任意邻域内都有原方程的不同于$\Gamma$的一条解曲线，它与$\Gamma$在点$Q$相切，则称$y=\phi(x)$是该方程的奇解。
+			
+			这就是说，在该解的每点处，微分方程的解都不是唯一的，即解的唯一性被破坏
+			
+		\end{definition}
+		
+		\begin{example}
+			微分方程$y=xy'-\displaystyle\frac{1}{2}(y')^2$的解$t=\displaystyle\frac{1}{2}x^2$是奇解。
+			
+			由\nameref{definition:一阶隐式微分方程}的解法可知，该方程的通解为$y=cx-\displaystyle\frac{1}{2}c^2$，一个特解为$y=\displaystyle\frac{1}{2}x^2$，对于抛物线上的任一点，均有直线族中的某一条与抛物线在这点相切。
+			
+		\end{example}
+		
+		\begin{example}
+			
+			微分方程$y^2+(y')^2=1$的解$y\equiv\pm 1$是奇解。
+			
+			由于该方程的解为$y=\sin(x+c),\forall c$和$y\equiv\pm 1$。显然对于直线$y=\pm 1$上的任一点，均有曲线族$y=sin(xx+c)$中的某一条与直线在这点处相切。
+			
+		\end{example}
+		
+		\begin{thmpf}[奇解存在的必要条件]
+			
+			假设函数$F(x,y,p)$在区域$G\subseteq\mathbb{R}^3$内连续，且关于$y$和$p$有连续偏导数$F'_y(x,y,p),F'_p(x,y,p)$。若函数$y=\phi(x),x\in J$是方程
+			
+			$F(x,y,y')=0$\textit{（1）}的一个奇解，且$(x,\phi(x),\phi'(x))\in G,\enspace x\in J$，
+			
+			则$y=\phi(x)$满足$F(x,y,p)=0,\enspace F'_p(x,y,p)=0,\enspace p=y'$\textit{（2）}
+			
+			\pfp
+			
+			由于$y=\phi(x)$是方程（1）的解，因此（2）的第一个等式成立，往证第二个等式成立。若不然则$\exists(x_0,y_0.p_0)\in G,s.t.\enspace F'_p(x_0,y_0,p_0)\neq 0$，其中$y_0=\phi(x_0),p_0=\phi'(x_0)$。
+			
+			由于$F(x_0,y_0,p_0)=0$，由隐函数定理，它在$(x_0,y_0)$附近唯一确定了函数$f(x,y),s.t.\enspace p=f(x,y)$，即$y'=f(x,y)$（3），其中$f(x,y)$满足$f(x_0,y_0)=p_0$。则方程（1）的解均为方程（3）的解。
+			
+			又由于$f(x,y)$连续，且$\displaystyle\frac{\partial f(x,y)}{\partial y}=-\frac{F'_y(x,y,f(x,y))}{F'_p(x,y,f(x,y))}$，
+			因此$f(x,y)$对$y$满足局部Lipschitz条件。由\nameref{theorem:Picard定理}得方程（3）满足初始条件$y(x_0)=y_0$得解是存在且唯一的。于是方程（1）在点$(x_0,y_0)$附近没有异于解曲线$\Gamma:y=\phi(x)(x\in J)$且与之相切于点$(x_0,y_0)$的解曲线。与假设矛盾。
+			
+		\end{thmpf}
+		
+		\begin{definition}[p-判别式与p-判别曲线]
+			
+			在上述定理中，称$y=\phi(x)$满足$F(x,y,p)=0,\enspace F'_p(x,y,p)=0,\enspace p=y'$为方程$F(x,y,y')=0$的p-判别式，若从式中消去$p$得到方程$\Delta(x,y)=0$，称此方程所确定的曲线为原方程的p-判别曲线。
+			
+		\end{definition}
+		
+		\begin{example}[求p-判别曲线]
+			
+			求微分方程$y=px\ln x+(xp)^2$的p-判别曲线，其中$p=y'$
+			
+			令$F(x,y,p)=px\ln x+(xp)^2-y$，由$F(x,y,p)=0,F'_p(x,y,p)=0$解得$\displaystyle p=-\frac{\ln x}{2x},\enspace y=px\ln x+(xp)^2$
+			
+			消去$p$得$\displaystyle y=-\frac{1}{4}(\ln x)^2$，这就是原方程的p-判别曲线，容易验证它是方程的解曲线。
+			
+		\end{example}
+		
+		\begin{example}[p-判别式得到的函数不一定是原方程的解]
+			
+			考虑微分方程$(y')^2+y-x=0$
+			
+			其p-判别式为$p^2+y-x=0,\enspace 2p=0$，于是得到$y=x$，然而这不是方程的解
+			
+		\end{example}
+		
+		\begin{example}[p-判别式得到的函数不一定是原方程的奇解]
+			
+			考虑微分方程$(y')^2-y^2=0$
+			
+			其p-判别式为$p^2-y^2=0,\enspace 2p=0$，于是得到$y\equiv 0$。这个函数是方程的解，但不是奇解，因为该方程的所有解为$\displaystyle y=ce^{\pm x},\forall c$，而这些解与$y\equiv 0$或重合，或不相交。
+			
+		\end{example}
+		
+		可以看出仅有必要条件还远远不够，我们使用p-判别式作出的函数很有可能不是奇解甚至不是解，我们需要奇解存在的充分条件。
+		
+		\begin{lempf}
+			
+			考虑微分方程$u'=\pm A(x,u)|u|^\alpha,\enspace 0<\alpha<1$，其中函数$A(x,u)$连续，而当$u\neq 0$时连续可微，且存在常数$c_0,c_1$使得在闭区域$D:|x-x_0|\leq a,|u|\leq b$上，有$0<c_0\leq A(x,u)\leq c_1$成立。则$u\equiv 0$是该方程的一个奇解。
+			
+			\pfp
+			
+			考虑方程在初始条件$u(x_0)=0$下的初值问题，显然$u\equiv 0$是该初值问题的解。
+			
+			往证该方程存在另一个不恒为$0$的解$u=\phi(x)$，满足$\phi(x_0)=0$以及在$x_0$的一个空心领域中$\phi(x)\neq 0$，于是根据奇解的定理可得$u\equiv 0$是奇解。
+			
+			不妨设方程右端的符号为正（为负时类似），由于对$u\neq 0$，方程的右端函数关于$u$时可微的，因此该方程对满足初始条件$u(\xi_0)=u_0>0$的解存在且唯一，且这个解关于初值$(\xi_0,u_0)$连续（第四章解对初值的连续依赖性定理，记得贴跳转标签）
+			
+			由于$A(x,u)>0$，当$\xi_1<\xi_2$时，$u(\xi_1)<u(\xi_2)$，依据解的延伸定理，这个解向左解延伸时，我们来证明存在$\xi(x_)-a<\xi<\xi_0)$使得$u(\xi)=0.u(\eta)>0,\eta\in(\xi.\xi_0)$且$\xi$连续依赖于$u_0,\xi_0$
+			
+			注意到$u'(x)=A(x,u)u^\alpha$。存在$\xi$使得$\displaystyle\int_{0}^{u_0}\frac{du}{u^\alpha}=\int_{\xi}^{\xi_0}A(s,u(s))ds$
+			
+			又由$0<c_0\leq A(x,u)\leq c_1$，$\displaystyle c_0(\xi_0-\xi)\leq\frac{1}{1-\alpha}u_0^{1-\alpha}\leq c_1(\xi_0-\xi)$
+			
+			于是$\displaystyle\xi_0-\frac{1}{c_0}\frac{1}{1-\alpha}u_0^{1-\alpha}\leq\xi\leq\xi_0-\frac{1}{c_1}\frac{1}{1-\alpha}u_0^{1-\alpha}$
+			
+			接下来证明：$\exists \xi_0,s.t.\xi=x_0$。事实上，先选择$\tilde{\xi_0}\leq x_0$，则相应的$\tilde{\xi}<\tilde{\xi_0}\leq x_0$，再由上面得出的不等式，只要$u_0$充分小，就有$\tilde{\xi}>x_0-a$。再选择$\overline{\xi_0}\in(x_0,x_0+a)$，使得相应的$\overline{\xi}>x_0$。
+			
+			由于$\xi$连续依赖$\xi_0$，于是存在$\xi_0\in(\tilde{\xi_0},\overline{\xi_0})$使得相应的$\xi=x_0$，于是有$u(x_0)=0,u(x)\neq 0,x_0<x<\xi_0$
+			
+			于是$u\equiv 0$是奇解。
+			
+		\end{lempf}
+		
+		
+		
+		
+		\begin{thmpf}[奇解存在的充分条件-一般情况]
+			
+			假设函数$F(x,y,p)$对$(x,y,p)\in G$是光滑的，且由p-判别式
+			$F(x,y,p)=0,\enspace F'_p(x,y,p)=0$
+			得到的函数$y=\psi(x)(x\in J)$是方程的解，假设
+			
+			$\begin{dcases}
+				\frac{\partial^{k+l} F}{\partial y^k\partial p^l}(x,\psi(x),\psi'(x))=0,&0\leq k\leq m-1,0\leq l\leq n-1\\
+				\frac{\partial^mF}{\partial y^m}(x,\psi(x),\psi'(x))\neq 0\\
+				\frac{\partial^nF}{\partial p^n}(x,\psi(x),\psi'(x))\neq 0
+			\end{dcases}$
+			对$x\in J$成立，
+			
+			其中$n,m\in\mathbb{Z}^+$，若$n>m$，且$m,n$之一是奇数，则$y=\psi(x)$是奇解。
+			
+			\pfp
+			
+			由于$y=\psi(x)$是方程的解，因此$F(x,\psi(x),\psi'(x))=0,\enspace\displaystyle\frac{\partial F}{\partial p}(x,\psi(x),\psi'(x))=0,\enspace x\in J$
+			
+			令$y=\psi(x)+u$，则有$H(x,u,q):=F(x,\psi(x)+u,\psi'(x)+q)=0,\enspace q=\displaystyle\frac{du}{dx}$，其中$H$对$(x,u,q)$在某个区域内连续可微。于是，
+			
+			要证明$y=\psi(x)$是方程的奇解，只需要证明$u\equiv 0$是$H(x,u,q)=0,\enspace q=\displaystyle\frac{du}{dx}$的奇解即可。
+			
+			由于$H(x,0,0)=F(x,\psi(x),\psi'(x))=0$，且题设条件可以变为
+			
+			$\begin{dcases}
+				\frac{\partial^{k+j} H}{\partial u^k\partial q^j}(x,0,0)\equiv 0,&0\leq k\leq m-1,0\leq j\leq n-1\\
+				\frac{\partial^mH}{\partial u^m}(x,0,0)\neq 0\\
+				\frac{\partial^nH}{\partial q^n}(x,0,0)\neq 0
+			\end{dcases}$
+			
+			接下来证明几个引理：
+			
+			
+			\vspace{\baselineskip}
+			\vspace{\baselineskip}
+			
+			\begin{quote}
+				
+				\begin{lempf}
+					
+					上面定义的函数$H(x,u,q)$有如下等式：
+					
+					$H(x,u,q)=H_1(x,u,q)u^m+H_2(x,u,q)q^n$，其中函数$H_1,H_2$光滑，且
+					
+					$H_1(x,0,0)=\displaystyle\frac{1}{m!}\frac{\partial^mH}{\partial u^m}(x,0,0)$，
+					
+					$H_2(x,0,0)=\displaystyle\frac{1}{n!}\frac{\partial^nH}{\partial q^n}(x,0,0)$
+					
+					\pfp
+					
+					考虑$H(x,u,q)$在$q=0$处的Taylor展开式，
+					
+					拓展定义
+					$H_2(x,u,q)=\begin{dcases}
+						\frac{H(x,u,q)-T_n(x,u,q)}{q^n},&q\neq 0\\
+						\frac{1}{n!}\frac{\partial^nH}{\partial q^n}(x,u,0),&q=0
+					\end{dcases}$
+					
+					其中$\displaystyle T_n(x,u,q)=H(x,u,0)+\frac{\partial H}{\partial q}(x,u,0)q+...+\frac{1}{(n-1)!}\frac{\partial^n H}{\partial q^n}(x,u,0)q^{n-1}$，这是光滑的。
+					
+					拓展定义
+					$H_1(x,u,q)= \begin{dcases}
+						\frac{T_n(x,u,q)}{u^m},&u\neq 0\\
+						\frac{1}{m!}\left(\frac{\partial^mH}{\partial u^m}+q\frac{\partial^{m+1}H}{\partial u^m\partial q}+...+\frac{q^{n-1}}{(n-1)!}\frac{\partial^{m+n-1}H}{\partial u^m\partial q^{n-1}}\right),&u=0
+					\end{dcases}$
+					
+					其中$H=H(x,0,0)$，则$H_1(x,u,q)$是光滑的。
+					
+					拓展定义完成之后，自然得到引理的等式。
+					
+					
+				\end{lempf}
+				
+				\begin{remark}
+					在此定理的条件下，当$|u|,|q|$充分小时，
+					
+					$H_1(x,u,q)\neq 0,H_2(x,u,q)\neq 0$
+				\end{remark}
+				
+				\begin{lempf}
+					
+					在此定理的条件下，存在连续可微函数$A(x,u)$使得$q=\displaystyle\pm A(x,u)|u|^{\frac{m}{n}}$
+					
+					\pfp
+					
+					由前述引理，$H(x,u,q)=0\leftrightarrow H_1(x,u,q)u^m+H_2(x,u,q)q^n=0$，分情况讨论。
+					
+					\begin{itemize}[label=\textbullet , leftmargin=*]
+						
+						\item n为奇数：
+						
+						此时$\displaystyle q=\left(-\frac{H_1(x,u,q)}{H_2(x,u,q)}\right)^{\frac{1}{n}}u^{\frac{m}{n}}=\pm\left|\frac{H_1(x,u,q)}{H_2(x,u,q)}\right|^{\frac{1}{n}}|u|^{\frac{m}{n}}$
+						
+						\item n为偶数，m为奇数
+						
+						此时当$|u|,|q|$充分小时，$\displaystyle\frac{H_1(x,u,q)}{H_2(x,u,q)}\neq 0$
+						因此可以选择$u$的符号，使得
+						
+						$\displaystyle - \frac{H_1(x,u,q)}{H_2(x,u,q)}u^m>0$，从而得到
+						$\displaystyle q=\left(-\frac{H_1(x,u,q)}{H_2(x,u,q)}\right)^{\frac{1}{n}}u^{\frac{m}{n}}=\pm\left|\frac{H_1(x,u,q)}{H_2(x,u,q)}\right|^{\frac{1}{n}}|u|^{\frac{m}{n}}$
+						
+						若$\displaystyle\frac{\partial^mH}{\partial u^m}(x,0,0)\cdot\frac{\partial^nH}{\partial q^n}(x,0,0)<0$，
+						则只要$|u|,|q|$充分小，就有$\displaystyle - \frac{H_1(x,u,q)}{H_2(x,u,q)}>0$，从而
+						$\displaystyle q=\left(-\frac{H_1(x,u,q)}{H_2(x,u,q)}\right)^{\frac{1}{n}}u^{\frac{m}{n}}=\pm\left|\frac{H_1(x,u,q)}{H_2(x,u,q)}\right|^{\frac{1}{n}}|u|^{\frac{m}{n}}$
+						
+					\end{itemize}
+					
+					在这个方程中引入变量$s=\displaystyle s=|u|^{\frac{m}{n}}$，则可以将其写为
+					
+					$\displaystyle G(x,u,q,s)=q\pm s\left|\frac{H_1(x,u,q)}{H_2(x,u,q)}\right|^{\frac{1}{2}}=0$
+					
+					由于$H_1(x,0,0)\neq 0$和$H_2(x,0,0)\neq 0$，则当$|u|,|q|$充分小时，$G$连续可微，且
+					
+					$G(x,u,0,0)=0,\enspace\displaystyle\frac{\partial G}{\partial q}(x,u,0,0)=1\neq 0$
+					，所以当$s$充分小且不为$0$时，
+					
+					$\displaystyle\frac{\partial G}{\partial q}(x,u,0,s)\neq 0$
+					。由隐函数定理可知，存在连续可微函数$Q(x,u,s)$
+					
+					使得$q=Q(x,u,s),\enspace Q(x,u,0)=0$是方程$\displaystyle G(x,u,q,s)=0$的解，又由此方程可知
+					$Q_s'(x,u,0)=\mp\displaystyle\left|\frac{H_1(x,u,0)}{H_2(x,u,0)}\right|^{\frac{1}{n}}\neq 0$
+					
+					由于 $Q(x,u,s)=\displaystyle\int_{0}^{1}Q_s'(x,u,st)sdt:=B(x,u,s)s$
+					
+					因此$q=\displaystyle B(x,u,|u|^{\frac{m}{n}})|u|^{\frac{m}{n}}:=A(x,u)|u|^{\frac{m}{n}}$
+					
+				\end{lempf}
+				
+			\end{quote}
+			
+			下面继续证明。注意到$q=u'$，因此$\displaystyle u'(x)=q=A(x,u)|u|^{\frac{m}{n}}$
+			
+			于是只需证这个方程的解$u\equiv 0$是奇解即可。
+			
+			由于$n>m$及$A(x,0)=B(x,0,0)=Q_s'(x,0,0)\neq 0$且当$u\neq 0$时$A(x,u)$连续可微。则由前述引理，$u\equiv 0$是奇解。
+			
+		\end{thmpf}
+		
+		\begin{example}
+			
+			考虑微分方程$\displaystyle\bigl(\frac{dy}{dx}\bigr)^4-\bigl(\frac{dy}{dx}\bigr)^3-y^2\frac{dy}{dx}+y^2=0$
+			
+			显然$y\equiv 0$是该方程的一个解，令$F(x,y,p)=p^4-p^3-y^2p+y^2$，则
+			
+			$\begin{dcases}
+				\frac{\partial^3F}{\partial p^3}(x,0,0)=-6\neq 0\\
+				\frac{\partial^2F}{\partial y^2}(x,0,0)=2\neq 0\\
+				\frac{\partial^{k+l}F}{\partial y^k\partial p^l}(x,0,0)=0,&\forall k,l,s.t.\enspace k+l\leq 3,0\leq k\leq 1,0\leq l\leq 2
+			\end{dcases}$
+			
+			因此由\nameref{theorem:奇解存在的充分条件-一般情况}，$y\equiv 0$是该方程的奇解。
+			
+		\end{example}
+		
+		
+		
+		\begin{colpf}[奇解存在的充分条件-一阶情况]
+			
+			设函数$F(x,y,p)\in C^2(G)$，再假设由p-判别式求出的函数$y=\psi(x)mx\in J$是方程的解，且
+			
+			
+			
+			$\begin{dcases}
+				\displaystyle\frac{\partial F}{\partial y}(x,\psi(x),\psi'(x))\neq 0\\
+				\frac{\partial^2F}{\partial p^2}(x,\psi(x),\psi'(x))\neq 0\\
+				\displaystyle\frac{\partial F}{\partial p}(x,\psi(x),\psi'(x))=0\text{对}x\in J\text{成立}
+			\end{dcases}$
+			
+			则$y=\psi(x)(x\in J)$是原方程的奇解。
+			
+			\pfp
+			
+			
+			
+		\end{colpf}
+		
+		\begin{example}
+			
+			考虑微分方程$\displaystyle\bigl((y-1)\frac{dy}{dx}\bigr)^2=ye^{xy}$
+			
+			它的p-判别式为$\displaystyle (y-1)^2p^2-ye^{xy}=0,\enspace 2p(y-1)^2=0$，解得$y\equiv 0$。显然这是原方程的解。又由
+			
+			$\begin{dcases}
+				\frac{\partial}{\partial y} \left\{\left[ (y-1)\frac{dy}{dx}\right]^2-ye^{xy} \right\}_{y=0,p=0}=-1\\
+				\frac{\partial^2}{\partial p^2} \left\{\left[ (y-1)\frac{dy}{dx}\right]^2-ye^{xy} \right\}_{y=0,p=0}=2\\
+				\frac{\partial}{\partial p} \left\{\left[ (y-1)\frac{dy}{dx}\right]^2-ye^{xy} \right\}_{y=0,p=0}=0
+			\end{dcases}$
+			
+			，由\nameref{corollary:奇解存在的充分条件-一阶情况}得$y\equiv 0$是奇解。
+			
+		\end{example}
+		
+		\begin{example}[Clairaut方程的奇解存在]
+			
+			考虑Clairaut方程$y=xp+f(p),\enspace p=y',f''(p)\neq 0$
+			
+			令$F(x,y,p)=xp+f(p)-y$，则p-判别式为$xp+f(p)-y=0,\enspace x+f'(p)=0$
+			
+			由$x+f'(p)=0$及$f''(p)\neq 0$，可解得$p=\omega(x)$，将其代入第一个等式得到$y=\psi(x)=x\omega(x)+f(\omega(x))$
+			可以验证$y=\psi(x)$是原方程的解，又由
+			$\begin{dcases}
+				\displaystyle\frac{\partial F}{\partial y}(x,\psi(x),\psi'(x))=-1\neq 0\\
+				\displaystyle\frac{\partial^2 F}{\partial p^2}(x,\psi(x),\psi'(x))=f''(\psi'(x))\neq 0\\
+				\displaystyle\frac{\partial F}{\partial p}(x,\psi(x),\psi'(x))=x+f'(\psi'(x))=0
+			\end{dcases}$
+			
+			
+			因此$y=\psi(x)$是奇解。
+			
+		\end{example}
+		
+	\section{包络}
+		
+		本节使用曲线族包络的概念阐述微分方程奇解和通解的关系，并给出求奇解的方法。
+		
+		\begin{definition}[包络]
+			
+			设在$(x,y)-$平面上有一条连续可微曲线$\Gamma$。若对于$\Gamma$上任一点$P$，曲线族$K(c)$中都有一条在该点处与$\Gamma$相切的曲线$k(c^*)$，且$k(c^*)$与$\Gamma$在点$P$的任意邻域内都不相同，则称$\Gamma$是曲线族$K(c)$的一支包络
+			
+		\end{definition}
+		
+		\begin{remark}
+			
+			这里的包络与几何学的定义不同。几何学中要求$K(c)$中的每条曲线都与包络相切。比如我们认为任意圆都是平面上所有直线的包络，但几何学上它不是包络。
+			
+		\end{remark}
+		
+		\begin{thmpf}[包络是奇解]
+			
+			设微分方程$\displaystyle F(x,y,\frac{dy}{dx})=0$有通积分$U(x,y,c)=0,\forall c$。又设曲线族$U(x,y,c)=0$有包络为$\Gamma:y=\phi(x),x\in J$，则$y=\phi(x)$是微分方程的奇解。
+			
+			\pfp
+			
+			由定义，只需证明$y=\phi(x)$是方程$\displaystyle F(x,y,\frac{dy}{dx})=0$的解即可。
+			
+			在曲线$\Gamma$上任取一点$(x_0,y_0)$，其中$y_0=\phi(x_0)$。由包络的定义，曲线族$U(x,y,c)=0$中有一条曲线$y=u(x,c_0)$与$\Gamma$在点$(x_0,y_0)$处相切，于是$\phi(x_0)=u(x_0,c_0),\enspace \phi'(x_0)=u''(x_0,c_0)$
+			由于$y=u(x.c_0)$是方程的解，因此$F(x_0,u(x_0,c_0),u'(x_0,c_0))$，即$F(x,\phi(x_0),\phi'(x_0))$。又由$(x_0,y_0)$的任意性，$y=\phi(x)$是方程的解
+			
+		\end{thmpf}
+		
+		
+		\begin{thmpf}[包络的必要条件]
+			
+			设$\Gamma$是曲线族$K(c)=V(x,y,c)$的一支包络，假设对于每个$c$，$\Gamma$与曲线$V(x,y,c)$交于点$(f(c),g(c))$，其中$f(c),g(c)$关于$c$连续可微，则$\Gamma$满足如下判别式：
+			
+			\[V(x,y,c)=0,\enspace V_c'(x,y,c)=0\]
+			
+			这称作c-判别式
+			
+			\pfp
+			
+			由假设，对$\Gamma$上的每个点$P(c)=(f(c),g(c)$，均有曲线$V(x,y,c)=0$与$\Gamma$在此点处相切，因此$V(f(c),g(c),c)\equiv 0,\enspace c\in I$，即第一式成立。
+			
+			两端对$c$求导得$V_x'f'(c)+V_y'g'(c)+V_c'=0$，若存在$c$使得$(V_x',V_y')=(0,0)$或$(f'(c),g'(c))=(0,0)$，则有$V_c'=0$得证。
+			
+			现在假设$(V_x',V_y')\neq(0,0)$且$(f'(c),g'(c))\neq(0,0)$，则$\Gamma$在点$P(c)$处的切向量$(f_c',g_c')$非退化，通过点$P(c)$的曲线族$K(c)=V(x,y,c)$中的曲线$V(x,y,c)=0$在该点处的切向量也非退化，由于它们在该点处相切，因此它们的切向量共线，于是
+			$V_x'(f(c),g(c),c)f'(c)+V_y'(f(c),g(c),c)g'(c)=0$，于是$V_c'(x,y,c)=0$
+			
+		\end{thmpf}
+		
+		\begin{thmpf}[包络的充分条件]
+			
+			设曲线族$K(c)=V(x,y,c)$的c-判别式$V(x,y,c)=0,\enspace V_c'(x,y,c)=0$确定一条连续可微且不含于曲线族的曲线$\Gamma:x=\phi(c),y=\psi(c),c\in I$，它满足非退化条件$(V_x'(\phi(c),\psi(c),c),V_y'(\phi(c),\psi(c),c))\neq (0,0)$和$(\phi'(c),\psi'(c))\neq (0,0)$，则$\Gamma$是曲线族的一支包络
+			
+			\pfp
+			
+			在$\Gamma$上任取一点$P(c)=(\phi(c),\psi(c))$，则$V(\phi(c),\psi(c),c)=0,\enspace V_c'(\phi(c),\psi(c),c)=0$
+			
+			由于$(V_x'(\phi(c),\psi(c),c),V_y'(\phi(c),\psi(c),c))\neq (0,0)$，对方程$K(c)=V(x,y,c)$在点$P(c)$处利用隐函数定理，可以确定一条可微曲线$\gamma_c:y=h(x)$（或$x=h(y)$），它在点$P(c)$处的切向量为$(-V_x'(\phi(c),\psi(c),c),V_y'(\phi(c),\psi(c),c))$，而$\gamma_c$在点$P(c)$处的切向量为$(\phi'(c),\psi'(c))$。
+			
+			在$V(\phi(c),\psi(c),c)=0$中对$c$求导数，再利用$V_c'(\phi(c),\psi(c),c)=0$，可得
+			
+			$V_x'(\phi(c),\psi(c),c)\phi'(c)+V_y(\phi(c),\psi(c),c)\psi'(c)=0$，这说明上述两个切向量共线，
+			
+			又由假设$\Gamma\neq\gamma_c$，因此证毕
+			
+		\end{thmpf}
+		
+		\begin{example}[求Clairaut方程的通积分的包络]
+			
+			求Clairaut方程$y=xp+f(p),\enspace p=y'$的通积分以及积分曲线族的包络，其中$f''(p)\neq 0$
+			
+			在该方程两端对$x$求导数，得到$(x+f'(p))\displaystyle\frac{dp}{dx}=0$，假设$\displaystyle\frac{dp}{dx}=0$，得到通积分为
+			
+			$V(x,y,c)=cx+f(c)-y=0,\enspace \forall c$，对$c$求导得$x+f'(c)=0$，
+			
+			于是$\Gamma:x=-f'(c),y=-cf'(c)+f(c)$
+			
+			由已知条件，$(x_c',y_c')=(-f''(c),-cf''(c))\neq (0,0),\enspace (V_x',V_y')=(c,-1)\neq (0,0)$，因此$\Gamma$满足非退化条件，于是它是曲线的一支包络。
+			
+			注：我们在其它地方也介绍了Clairaut方程：\nameref{example:Clairaut方程}，\nameref{example:Clairaut方程的奇解存在}
+			
+		\end{example}
+		
+		\begin{example}
+			
+			求一条曲线使其任一点处的切线截两条坐标轴所得截距的倒数平方和为1
+			
+			假设所求曲线为$y=y(x)$，则由条件，$\displaystyle\frac{1}{(y-xy')^2}+\frac{1}{(x-\frac{y}{y'})^2}=1$，即$y=xy'\pm\sqrt{1+(y')^2}$
+			
+			令$y'=p$，然后对$x$求导得$\displaystyle\left(x\pm\frac{p}{\sqrt{{1+p^2}}}\right)\frac{dp}{dx}=0$，
+			
+			由$\displaystyle\frac{dp}{dx}=0$得通解$y=cx\pm\sqrt{1+c^2},\forall c$，下面求曲线族的包络：
+			
+			令$V(,x,y,c)=cx-y\pm\sqrt{1+c^2}$，由$V(x,y,c)=0,\enspace V_c'(x,y,c)=0$得出
+			
+			$x=\mp\displaystyle\frac{c}{\sqrt{1+c^2}},\enspace y=\mp\frac{1}{\sqrt{1+c^2}}$
+			
+			于是$x^2+y^2=1$，这是积分曲线族的一支包络，即所求
+			
+		\end{example}
+		
+	\chapter{解对初值和参数的依赖性}
+		
+		由于我们对实际问题建模所得的微分方程经常依赖于一些参数，我们需要知道这些参数如何影响微分方程解的表现。我们将讨论微分方程的解对初值和参数的连续依赖性以及可微性等。
+		
+	\section{n维线性空间中的微分方程}
+		
+		
+	\section{解对初值和参数的连续依赖性}
+		
+		
+	\section{解对初值和参数的连续可微性}
+		
+		
 	
 	
 	
